@@ -263,6 +263,22 @@
       fadeUp($('.pcard', products), one('.pgrid', products), { y: calm ? 0 : 50, stagger: 0.1 }, calm);
     });
 
+    /* Mamut a la medida: un mamut cruza su recuadro caminando, mientras se ve */
+    var mw = one('.medida-walk');
+    if (mw && !calm) {
+      var mstage = mw.parentElement, mwalk = walkCycle(one('svg', mw));
+      gsap.set(mw, { left: 0 });
+      var cross = gsap.fromTo(mw, { x: function () { return -mw.offsetWidth - 10; } },
+        { x: function () { return mstage.clientWidth + 10; }, duration: function () { return (mstage.clientWidth + mw.offsetWidth) / 42; }, ease: 'none', repeat: -1, paused: true });
+      ScrollTrigger.create({
+        trigger: mstage, start: 'top bottom', end: 'bottom top', invalidateOnRefresh: true,
+        onToggle: function (self) {
+          if (self.isActive) { cross.play(); mwalk.play(); }
+          else { cross.pause(); mwalk.pause(); }
+        }
+      });
+    }
+
     /* Preguntas frecuentes */
     var faq = one('.faq');
     if (faq) {

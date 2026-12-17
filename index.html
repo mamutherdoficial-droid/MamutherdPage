@@ -181,9 +181,9 @@
 
         <!-- Nef: tinta, papel y el punto mandarina -->
         <article class="pcard pcard--nef pcard--wide pcard--link">
-          <div class="pcard__stage">
+          <div class="pcard__stage" data-fx>
             <div class="pcard__brand">
-              <img class="nef-logo" src="assets/img/productos/nef-logo-claro.svg" alt="" width="341" height="126" loading="lazy">
+              <svg class="nef-logo nef-eye" viewBox="0 0 341 126" width="341" height="126" aria-hidden="true" focusable="false"><circle cx="50" cy="70" r="42.32" fill="none" stroke="#FF6B35" stroke-width="7.36"/><circle class="nef-pupil" cx="50" cy="70" r="18.86" fill="#FF6B35"/><path transform="translate(124.00 106) scale(0.13 -0.13)" d="M66 0V318V525H184L183 368H203Q216 425 240.0 463.0Q264 501 300.5 520.0Q337 539 387 539Q478 539 525.5 475.0Q573 411 573 274V0H428V258Q428 342 403.5 380.5Q379 419 332 419Q292 419 265.0 394.0Q238 369 224.5 328.5Q211 288 210 238V0Z" fill="#F5F1EA"/><path transform="translate(206.03 106) scale(0.13 -0.13)" d="M310 -14Q245 -14 194.5 4.0Q144 22 109.0 56.0Q74 90 55.5 140.0Q37 190 37 253Q37 315 54.5 367.5Q72 420 106.0 458.5Q140 497 189.0 518.0Q238 539 300 539Q360 539 407.0 519.5Q454 500 485.5 461.0Q517 422 531.5 365.5Q546 309 542 236L130 232V311L459 314L408 274Q415 327 401.0 361.0Q387 395 360.5 411.0Q334 427 302 427Q264 427 235.0 407.0Q206 387 190.0 348.5Q174 310 174 256Q174 171 211.5 131.0Q249 91 310 91Q338 91 357.5 98.5Q377 106 389.5 118.0Q402 130 409.5 145.0Q417 160 422 175L547 148Q538 111 520.5 81.5Q503 52 474.0 30.5Q445 9 404.5 -2.5Q364 -14 310 -14Z" fill="#F5F1EA"/><path transform="translate(281.56 106) scale(0.13 -0.13)" d="M106 0V336H23V442L163 436V455Q128 463 105.5 480.5Q83 498 73.0 523.0Q63 548 63 576Q63 619 85.0 650.5Q107 682 147.0 699.5Q187 717 241 717Q287 717 324.5 705.5Q362 694 385 677L376 547Q352 564 322.0 575.0Q292 586 265 586Q235 586 215.5 570.0Q196 554 196 518Q196 493 206.5 478.5Q217 464 232.5 457.5Q248 451 263 449H383V336H246V0Z" fill="#F5F1EA"/></svg>
               <h3 class="pcard__name sr-only">Nef</h3>
             </div>
           </div>
@@ -257,11 +257,26 @@
 
         <!-- Mamut a la medida: el servicio de webs y software -->
         <article class="pcard pcard--medida pcard--wide pcard--link">
-          <div class="pcard__stage">
+          <div class="pcard__stage medida__stage">
             <div class="pcard__brand">
               <svg class="medida-mark mamut" viewBox="22 18 230 182" aria-hidden="true"><use href="#m-mark"/></svg>
               <h3 class="pcard__name">Mamut a la medida</h3>
             </div>
+            <div class="medida-walk" aria-hidden="true"><svg class="mamut walker" viewBox="26 10 290 202" aria-hidden="true">
+            <path class="fg far leg-fb" data-o="83 164" d="M64 160 H102 V202 Q102 210 94 210 H72 Q64 210 64 202 Z"/>
+            <path class="fg far leg-ff" data-o="193 164" d="M174 160 H212 V202 Q212 210 204 210 H182 Q174 210 174 202 Z"/>
+            <path class="fg leg-nb" data-o="71 164" d="M52 160 H90 V202 Q90 210 82 210 H60 Q52 210 52 202 Z"/>
+            <path class="fg leg-nf" data-o="181 164" d="M162 160 H200 V202 Q200 210 192 210 H170 Q162 210 162 202 Z"/>
+            <g class="w-top">
+              <path class="line w-tail" d="M52 118 C40 126 38 142 44 154"/>
+              <path class="fg" d="M50 178 C42 150 46 118 62 98 C84 72 114 58 142 60 C153 61 160 66 166 73 C170 49 184 35 200 32 C202 26 205 22 210 19 C210 25 211 30 214 34 C239 44 249 76 239 106 C235 122 222 134 210 138 C202 146 200 158 200 172 L200 178 L162 178 L151 192 L140 178 L129 192 L118 178 L107 192 L96 178 Z"/>
+              <path class="fg w-trunk" d="M239 96 C245 128 253 160 245 187 C241 198 231 203 223 200 C216 197 216 189 221 183 C228 174 227 160 221 150 C215 140 210 136 204 130 L214 96 Z"/>
+              <path class="cut ear w-ear" d="M186 62 C174 78 178 100 194 106"/>
+              <circle class="hole w-eye" cx="220" cy="78" r="5"/>
+              <path class="cut halo" d="M212 130 C214 178 268 206 286 162 C294 140 288 118 274 108"/>
+              <path class="tusk" d="M212 130 C214 178 268 206 286 162 C294 140 288 118 274 108"/>
+            </g>
+          </svg></div>
           </div>
           <div class="pcard__main">
             <p class="pcard__line">Tu página web o tu software, hecho a la medida.</p>
@@ -292,7 +307,7 @@
 
         <!-- Prodigia: noche, violeta y dorado -->
         <article class="pcard pcard--prodigia pcard--w6 pcard--link">
-          <div class="pcard__stage">
+          <div class="pcard__stage" data-fx>
             <div class="pcard__brand">
               <svg class="pro-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
                 <defs>
@@ -321,7 +336,7 @@
         <article class="pcard pcard--raster pcard--w6 pcard--link" style="--acc: #2E6BFF; --acc-text: #5C8BFF">
           <div class="pcard__stage">
             <div class="pcard__brand raster__brand">
-              <h3 class="pcard__name raster__logo" aria-label="RASTER Consola">
+              <h3 class="pcard__name raster__logo" aria-label="RASTER Consola" style="--gl-d: -2.1s">
                 <span class="raster__ch raster__ch--r" aria-hidden="true">RASTER</span>
                 <span class="raster__ch raster__ch--g" aria-hidden="true">RASTER</span>
                 <span class="raster__ch raster__ch--b" aria-hidden="true">RASTER</span>
@@ -341,9 +356,29 @@
 
         <!-- Impromptu: carbón, chasis y ámbar -->
         <article class="pcard pcard--impromptu pcard--w3 pcard--link">
-          <div class="pcard__stage">
+          <div class="pcard__stage" data-fx>
             <div class="pcard__brand">
-              <img class="pcard__icon" src="assets/img/productos/impromptu-icono.svg" alt="" width="56" height="56" loading="lazy">
+              <svg class="pcard__icon imp-logo" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                <defs><clipPath id="impRoll"><rect x="0" y="0" width="100" height="68"/></clipPath></defs>
+                <rect width="100" height="100" rx="22" fill="#1C1C1A"/>
+                <g clip-path="url(#impRoll)" fill="#FF9F1C">
+                  <rect class="imp-n" style="--dy: 26px; --d: 0s" x="22" y="42" width="11" height="22" rx="1"/>
+                  <rect class="imp-n" style="--dy: 44px; --d: -.8s" x="46" y="24" width="11" height="28" rx="1"/>
+                  <rect class="imp-n" style="--dy: 22px; --d: -1.6s" x="66" y="46" width="11" height="14" rx="1" fill-opacity=".5"/>
+                </g>
+                <rect x="14" y="68" width="72" height="2" fill="#FF9F1C"/>
+                <rect x="14" y="70" width="11" height="16" rx="1" fill="#FF9F1C"/>
+                <rect x="26.2" y="70" width="11" height="16" rx="1" fill="#E8E4DC"/>
+                <rect x="38.4" y="70" width="11" height="16" rx="1" fill="#E8E4DC"/>
+                <rect x="50.6" y="70" width="11" height="16" rx="1" fill="#E8E4DC"/>
+                <rect x="62.8" y="70" width="11" height="16" rx="1" fill="#E8E4DC"/>
+                <rect x="75" y="70" width="11" height="16" rx="1" fill="#E8E4DC"/>
+                <g fill="#FF9F1C">
+                  <rect class="imp-k" style="--d: 0s" x="26.2" y="70" width="11" height="16" rx="1"/>
+                  <rect class="imp-k" style="--d: -.8s" x="50.6" y="70" width="11" height="16" rx="1"/>
+                  <rect class="imp-k" style="--d: -1.6s" x="62.8" y="70" width="11" height="16" rx="1"/>
+                </g>
+              </svg>
               <h3 class="pcard__name">impromptu</h3>
             </div>
           </div>
@@ -410,8 +445,9 @@
 
         <!-- Orime: grafito, papel y naranja; el primer producto físico -->
         <article class="pcard pcard--orime pcard--wide pcard--link">
-          <div class="pcard__stage pcard__stage--photo">
+          <div class="pcard__stage pcard__stage--photo orime3d" data-orime3d>
             <img src="assets/img/productos/orime-prisma.webp" alt="ORIME 01 doblada como prisma" width="631" height="640" loading="lazy">
+            <p class="orime3d__hint" aria-hidden="true">Arrastra para girarla</p>
           </div>
           <div class="pcard__main">
             <div class="pcard__brand">

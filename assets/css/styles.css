@@ -515,6 +515,42 @@ html.door-arrive body::after {
 .pcard__stage--photo { padding: 0; background: #F4F3EF; }
 .pcard__stage--photo img { display: block; width: 100%; height: 100%; object-fit: contain; }
 
+/* ---------- Efectos de los logos (se pausan fuera de pantalla con .is-on) ---------- */
+/* Nef: el punto es un ojo (main.js lo mueve) */
+.nef-pupil { transform-box: fill-box; transform-origin: center; }
+
+/* Prodigia: neón. El nombre brilla y titila de vez en cuando, como un tubo */
+.pcard--prodigia .pcard__stage { background: radial-gradient(55% 75% at 50% 50%, rgba(124, 92, 255, .22), transparent 72%), #0E1322; }
+.pcard--prodigia .pcard__stage .pcard__name { text-shadow: 0 0 4px rgba(244, 246, 251, .55), 0 0 14px rgba(167, 148, 255, .85), 0 0 34px rgba(124, 92, 255, .65), 0 0 70px rgba(124, 92, 255, .4); animation: neon 7s linear infinite; }
+.pcard--prodigia .pcard__stage .pro-mark { filter: drop-shadow(0 0 5px rgba(124, 92, 255, .95)) drop-shadow(0 0 16px rgba(124, 92, 255, .55)); animation: neon 9s linear -4s infinite; }
+@keyframes neon { 0%, 100% { opacity: 1; } 2% { opacity: .35; } 3% { opacity: 1; } 5% { opacity: .5; } 6%, 61% { opacity: 1; } 62% { opacity: .6; } 63% { opacity: 1; } }
+
+/* Impromptu: las notas caen sobre el teclado y la tecla se enciende */
+.imp-n { animation: imp-n 2.4s linear infinite; animation-delay: var(--d); }
+.imp-k { opacity: 0; animation: imp-k 2.4s linear infinite; animation-delay: var(--d); }
+@keyframes imp-n { 0% { transform: translateY(-40px); } 70%, 100% { transform: translateY(var(--dy)); } }
+@keyframes imp-k { 0%, 44% { opacity: 0; } 47%, 72% { opacity: 1; } 82%, 100% { opacity: 0; } }
+
+[data-fx]:not(.is-on) * { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  .pcard--prodigia .pcard__stage .pcard__name, .pcard--prodigia .pcard__stage .pro-mark, .imp-n { animation: none; }
+  .imp-k { animation: none; opacity: 0; }
+}
+
+/* Mamut a la medida: un mamut camina por el borde de abajo (motion.js) */
+.medida__stage { padding-bottom: 64px; min-height: 210px; aspect-ratio: auto; max-height: none; }
+.medida__stage .pcard__brand { flex-direction: column; gap: 12px; text-align: center; }
+.medida-walk { position: absolute; left: 24px; bottom: 10px; width: clamp(52px, 5vw, 68px); color: var(--ice); --bg: #0B1724; pointer-events: none; }
+.medida-walk .walker { display: block; width: 100%; height: auto; }
+
+/* Orime: el modelo 3D se puede girar; la foto queda debajo de respaldo */
+.orime3d img { transition: opacity .6s; }
+.orime3d.is-3d img { opacity: 0; }
+.orime3d__cv { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; }
+.orime3d__cv:active { cursor: grabbing; }
+.orime3d__hint { position: absolute; left: 50%; bottom: 12px; z-index: 4; margin: 0; padding: 6px 12px; border-radius: 999px; transform: translateX(-50%); background: rgba(23, 24, 26, .78); color: #F4F3EF; font-size: 12px; font-weight: 500; letter-spacing: .02em; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .6s .4s; }
+.orime3d.is-3d .orime3d__hint { opacity: 1; }
+
 /* ---------- La piel de cada producto ---------- */
 /* Nef: tinta, papel y el punto mandarina */
 .pcard--nef { background: #1D1B18; color: #F5F1EA; --stage-bg: #26231F; }
@@ -551,6 +587,41 @@ html.door-arrive body::after {
 .raster__ch--r { color: #FF2D55; transform: translate(-0.04em, 0); }
 .raster__ch--g { color: #00FF85; }
 .raster__ch--b { color: #2E6BFF; transform: translate(0.04em, 0.02em); }
+/* Glitch: cada tanto la señal falla un instante: las capas se separan y se cortan en franjas.
+   steps(1) hace que salte de un cuadro a otro, sin suavizar. Se pausa fuera de pantalla (main.js pone .is-on). */
+.raster__logo { --gl: 4.2s; animation: rgl-all var(--gl) steps(1, end) infinite; }
+.raster__ch--r { animation: rgl-r var(--gl) steps(1, end) infinite; }
+.raster__ch--g { animation: rgl-g var(--gl) steps(1, end) infinite; }
+.raster__ch--b { animation: rgl-b var(--gl) steps(1, end) infinite; }
+.raster__logo, .raster__logo .raster__ch { animation-delay: var(--gl-d, 0s); }
+.raster__logo:not(.is-on), .raster__logo:not(.is-on) .raster__ch { animation-play-state: paused; }
+.pcard--raster:hover .raster__logo { --gl: 1.6s; }
+@keyframes rgl-all { 0%, 84%, 100% { transform: none; } 86% { transform: skewX(-10deg) translateX(.03em); } 88% { transform: none; } 92% { transform: skewX(6deg); } 93% { transform: none; } }
+@keyframes rgl-r {
+  0%, 84%, 100% { transform: translate(-0.04em, 0); clip-path: inset(0); }
+  85% { transform: translate(-0.16em, 0.02em); clip-path: inset(8% 0 58% 0); }
+  87% { transform: translate(0.1em, 0); clip-path: inset(55% 0 12% 0); }
+  89% { transform: translate(-0.12em, -0.03em); clip-path: inset(28% 0 40% 0); }
+  91% { transform: translate(-0.04em, 0); clip-path: inset(0); }
+  92% { transform: translate(-0.2em, 0); clip-path: inset(70% 0 4% 0); }
+  93% { transform: translate(-0.04em, 0); clip-path: inset(0); }
+}
+@keyframes rgl-g {
+  0%, 84%, 100% { transform: none; clip-path: inset(0); }
+  86% { transform: translate(0.06em, 0); clip-path: inset(40% 0 30% 0); }
+  88% { transform: translate(-0.05em, 0); clip-path: inset(0 0 66% 0); }
+  90% { transform: none; clip-path: inset(0); }
+}
+@keyframes rgl-b {
+  0%, 84%, 100% { transform: translate(0.04em, 0.02em); clip-path: inset(0); }
+  85% { transform: translate(0.18em, -0.02em); clip-path: inset(48% 0 18% 0); }
+  87% { transform: translate(-0.08em, 0.03em); clip-path: inset(6% 0 62% 0); }
+  89% { transform: translate(0.14em, 0); clip-path: inset(62% 0 8% 0); }
+  91% { transform: translate(0.04em, 0.02em); clip-path: inset(0); }
+  92% { transform: translate(0.22em, 0); clip-path: inset(14% 0 70% 0); }
+  93% { transform: translate(0.04em, 0.02em); clip-path: inset(0); }
+}
+@media (prefers-reduced-motion: reduce) { .raster__logo, .raster__logo .raster__ch { animation: none; } }
 .raster__mode { position: relative; margin: 0; padding-left: 12px; font-family: var(--display); font-weight: 800; font-size: 15px; text-transform: uppercase; letter-spacing: .04em; color: var(--acc-text, var(--acc)); }
 .raster__mode::before { content: ""; position: absolute; left: 0; top: .1em; width: 4px; height: 1.05em; border-radius: 2px; background: var(--acc); }
 .pcard--raster .pcard__line { font-family: var(--display); font-weight: 800; font-size: clamp(17px, 1.6vw, 20px); letter-spacing: -0.01em; }
@@ -632,6 +703,7 @@ html.door-arrive body::after {
   .pcard--fill-md .pcard__stage, .pcard--w3 .pcard__stage { aspect-ratio: 2 / 1; }
   .pcard--wide { display: flex; flex-direction: column; gap: 20px; padding: clamp(20px, 2.4vw, 28px); }
   .pcard--wide .pcard__stage { order: 0; aspect-ratio: 2 / 1; min-height: 0; max-height: 230px; }
+  .pcard--wide .orime3d { aspect-ratio: 1 / 1; max-height: 420px; }
 }
 @media (max-width: 600px) {
   .pcard__foot { flex-direction: column; align-items: flex-start; }

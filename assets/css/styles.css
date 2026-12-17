@@ -505,96 +505,36 @@ html.door-arrive body::after {
 .pcard--link .pcard__go:focus-visible { outline: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
-/* ---------- La firma: el recuadro animado de cada producto ---------- */
-.sig { order: -1; position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 2 / 1; max-height: 230px; background: var(--sig-bg, rgba(15, 30, 46, .06)); }
-.pcard--wide .sig { order: 0; aspect-ratio: auto; max-height: none; min-height: 210px; }
-.sig svg { display: block; width: 100%; height: 100%; overflow: visible; }
-/* Lo que se mueve gira y escala sobre su propio centro */
-:where(.sig svg *) { transform-box: fill-box; transform-origin: center; }
-/* Quieta fuera de pantalla; corre mientras se ve (main.js pone .is-on) */
-.sig:not(.is-on) * { animation-play-state: paused !important; }
-/* Sin movimiento: se ve el dibujo terminado, quieto */
-@media (prefers-reduced-motion: reduce) { .sig * { animation: none !important; } }
-/* El estilo normal de cada pieza es su estado final; las animaciones solo recorren el camino */
-
-/* Nef: el celular se acerca, salen las ondas y la placa responde */
-.nef-phone { animation: nef-phone 5.5s cubic-bezier(.2, .7, .2, 1) infinite; }
-.nef-wave { fill: none; stroke: #FF6B35; stroke-width: 3.4; stroke-linecap: round; transform-origin: -45px 50%; animation: nef-wave 5.5s ease-out infinite; animation-delay: var(--d); }
-.nef-dot { animation: nef-dot 5.5s ease-out infinite; }
-.nef-screen { animation: nef-screen 5.5s ease-out infinite; }
-@keyframes nef-phone { 0% { opacity: 0; transform: translateX(46px); } 22%, 82% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; transform: translateX(46px); } }
-@keyframes nef-wave { 0%, 24% { opacity: 0; transform: scale(.6); } 36%, 74% { opacity: 1; transform: none; } 84%, 100% { opacity: 0; transform: none; } }
-@keyframes nef-dot { 0%, 30% { transform: none; } 38% { transform: scale(1.4); } 48%, 100% { transform: none; } }
-@keyframes nef-screen { 0%, 36% { opacity: 0; } 46%, 82% { opacity: 1; } 92%, 100% { opacity: 0; } }
-
-/* Tino: los montos se alinean y se dibuja el chulito de "cuadró" */
-.tino-row { animation: tino-row 6s cubic-bezier(.2, .7, .2, 1) infinite; }
-.tino-check { fill: none; stroke: #74305F; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; animation: tino-check 6s ease-out infinite; }
-@keyframes tino-row { 0%, 8% { transform: translateY(var(--dy)); opacity: .55; } 34%, 86% { transform: none; opacity: 1; } 100% { transform: translateY(var(--dy)); opacity: .55; } }
-@keyframes tino-check { 0%, 38% { stroke-dashoffset: 1; } 52%, 86% { stroke-dashoffset: 0; } 96%, 100% { stroke-dashoffset: 1; } }
-
-/* Antesala: la puerta se abre en perspectiva y deja ver el cuarto */
-.ant-door { transform-origin: left center; transform: scaleX(.16) skewY(-12deg); animation: ant-door 6.5s cubic-bezier(.45, 0, .2, 1) infinite; }
-@keyframes ant-door { 0%, 14% { transform: none; } 46%, 84% { transform: scaleX(.16) skewY(-12deg); } 100% { transform: none; } }
-
-/* RASTER: la imagen torcida se endereza y calza en la pared de LED */
-.raster-img { animation: raster-img 6s cubic-bezier(.2, .7, .2, 1) infinite; }
-.raster-lit { opacity: .5; animation: raster-lit 6s ease-out infinite; }
-@keyframes raster-img { 0%, 6% { opacity: .55; transform: translate(-10px, 6px) rotate(-11deg) skewX(12deg) scale(.82); } 40%, 86% { opacity: 1; transform: none; } 100% { opacity: .55; transform: translate(-10px, 6px) rotate(-11deg) skewX(12deg) scale(.82); } }
-@keyframes raster-lit { 0%, 38% { opacity: 0; } 50%, 84% { opacity: .5; } 96%, 100% { opacity: 0; } }
-
-/* Mamut a la medida: los bloques de una página se arman en orden */
-.med-b { animation: med-b 6.5s cubic-bezier(.2, .7, .2, 1) infinite; animation-delay: calc(var(--i) * .22s); animation-fill-mode: both; }
-@keyframes med-b { 0% { opacity: 0; transform: translateY(12px); } 13%, 82% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: none; } }
-
-/* Prodigia: una chispa recorre el anillo, contra el reloj */
-.pro-ring { stroke-dasharray: 1; stroke-dashoffset: 0; animation: pro-ring 6s linear infinite; }
-.pro-spark { transform-box: view-box; transform-origin: 120px 60px; animation: pro-spark 6s linear infinite; }
-@keyframes pro-ring { 0% { stroke-dashoffset: 1; } 100% { stroke-dashoffset: 0; } }
-@keyframes pro-spark { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-
-/* Velora: la barra del centro, la elegida, cambia de color */
-.vel-c { opacity: 0; animation: vel-c 6s ease-in-out infinite; animation-delay: var(--d); }
-@keyframes vel-c { 0%, 100% { opacity: 0; } 12%, 28% { opacity: 1; } 40% { opacity: 0; } }
-
-/* Impromptu: las notas caen sobre el teclado y la tecla se ilumina */
-.imp-note { animation: imp-note 4.2s cubic-bezier(.4, 0, .6, 1) infinite; animation-delay: var(--d); animation-fill-mode: both; }
-.imp-key { opacity: 1; animation: imp-key 4.2s ease-out infinite; animation-delay: var(--d); animation-fill-mode: both; }
-@keyframes imp-note { 0% { opacity: 0; transform: translateY(-72px); } 8% { opacity: 1; } 42% { opacity: 1; transform: none; } 54%, 100% { opacity: 0; transform: none; } }
-@keyframes imp-key { 0%, 40% { opacity: 0; } 46% { opacity: 1; } 76%, 100% { opacity: 0; } }
-
-/* Pincart: la ruta se dibuja entre los pasillos hasta el pin */
-.pin-route { fill: none; stroke: #0E6B43; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; animation: pin-route 6s cubic-bezier(.45, 0, .3, 1) infinite; }
-.pin-pin { transform-origin: 50% 100%; animation: pin-pin 6s cubic-bezier(.2, .7, .2, 1) infinite; }
-@keyframes pin-route { 0%, 6% { stroke-dashoffset: 1; } 52%, 86% { stroke-dashoffset: 0; } 96%, 100% { stroke-dashoffset: 1; } }
-@keyframes pin-pin { 0%, 50% { opacity: 0; transform: scale(.3); } 60%, 86% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; transform: scale(.3); } }
-
-/* Orime: la lámina se dobla por su pliegue y queda como tarjeta */
-.ori-flap { transform-origin: left center; transform: scaleX(-1); animation: ori-flap 6.5s cubic-bezier(.45, 0, .2, 1) infinite; }
-.ori-shade { opacity: .12; animation: ori-shade 6.5s cubic-bezier(.45, 0, .2, 1) infinite; }
-@keyframes ori-flap { 0%, 14% { transform: none; } 48%, 84% { transform: scaleX(-1); } 100% { transform: none; } }
-@keyframes ori-shade { 0%, 14% { opacity: 0; } 31% { opacity: .55; } 48%, 84% { opacity: .12; } 92% { opacity: .55; } 100% { opacity: 0; } }
+/* ---------- El escenario: el logo de cada producto, en grande, sobre el color de su marca ---------- */
+.pcard__stage { position: relative; display: flex; align-items: center; justify-content: center; border-radius: 16px; overflow: hidden; aspect-ratio: 2 / 1; max-height: 230px; padding: 20px; background: var(--stage-bg, rgba(15, 30, 46, .06)); }
+.pcard--wide .pcard__stage { order: 1; aspect-ratio: auto; max-height: none; min-height: 220px; }
+.pcard__stage .pcard__brand { justify-content: center; min-height: 0; }
+.pcard--w3 .pcard__stage { aspect-ratio: 4 / 3; }
+.pcard--w3 .pcard__stage .pcard__brand { flex-direction: column; gap: 12px; text-align: center; }
+.pcard__stage .pcard__icon { width: 64px; height: 64px; border-radius: 18px; }
+.pcard__stage--photo { padding: 0; background: #F4F3EF; }
+.pcard__stage--photo img { display: block; width: 100%; height: 100%; object-fit: contain; }
 
 /* ---------- La piel de cada producto ---------- */
 /* Nef: tinta, papel y el punto mandarina */
-.pcard--nef { background: #1D1B18; color: #F5F1EA; --sig-bg: #26231F; }
-.nef-logo { height: clamp(48px, 5vw, 60px); width: auto; }
+.pcard--nef { background: #1D1B18; color: #F5F1EA; --stage-bg: #26231F; }
+.nef-logo { height: clamp(64px, 7vw, 96px); width: auto; }
 .pcard--nef .pcard__line { font-family: "Bricolage Grotesque", var(--text); font-weight: 800; font-size: clamp(24px, 2.6vw, 34px); line-height: 1; letter-spacing: -0.03em; }
 .pcard--nef .pcard__what { color: #B9B1A4; max-width: 62ch; }
 .pcard--nef .pcard__state { background: #2F2B26; color: #F5F1EA; }
 .pcard--nef .pcard__go { background: #FF6B35; color: #1D1B18; }
 
 /* Tino: claro, tinta y ciruela */
-.pcard--tino { background: #FFFFFF; color: #22161F; box-shadow: inset 0 0 0 1px #E2DDE3; --sig-bg: #FAF5F8; }
-.tino-logo { height: 44px; width: auto; }
+.pcard--tino { background: #FFFFFF; color: #22161F; box-shadow: inset 0 0 0 1px #E2DDE3; --stage-bg: #FAF5F8; }
+.tino-logo { height: clamp(52px, 4.6vw, 64px); width: auto; }
 .pcard--tino .pcard__line { color: #74305F; }
 .pcard--tino .pcard__what { color: #5E5862; }
 .pcard--tino .pcard__state { background: #F3E4EE; color: #74305F; }
 .pcard--tino .pcard__go { background: #74305F; color: #FFFFFF; }
 
 /* Antesala: noche, marfil y champán */
-.pcard--antesala { background: #F1EEE7; color: #111B33; --sig-bg: #E9E4DA; }
-.ant-mark { width: 38px; height: 56px; flex: none; }
+.pcard--antesala { background: #F1EEE7; color: #111B33; --stage-bg: #E9E4DA; }
+.ant-mark { width: 44px; height: 64px; flex: none; }
 .pcard--antesala .pcard__name { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: clamp(28px, 2.6vw, 38px); text-transform: uppercase; letter-spacing: .2em; }
 .pcard--antesala .pcard__line { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; font-size: clamp(20px, 1.9vw, 24px); }
 .pcard--antesala .pcard__what { color: #4E566A; }
@@ -604,9 +544,9 @@ html.door-arrive body::after {
 /* RASTER: negro; el logo son tres capas (rojo, verde, azul) un poco
    desalineadas y mezcladas en "screen": donde se cruzan, aparece el blanco.
    Cada modo lleva un solo color: Fiesta rojo, Consola azul. */
-.pcard--raster { background: #000000; color: #F2F2F2; font-family: "IBM Plex Mono", ui-monospace, monospace; box-shadow: inset 0 0 0 1px #1F1F22; --sig-bg: #050506; }
-.raster__brand { flex-wrap: wrap; gap: 6px 16px; }
-.raster__logo { position: relative; isolation: isolate; font-family: var(--display); font-weight: 800; font-size: clamp(32px, 3.2vw, 42px); letter-spacing: -0.02em; line-height: 1; height: 1.05em; width: 4.6em; }
+.pcard--raster { background: #000000; color: #F2F2F2; font-family: "IBM Plex Mono", ui-monospace, monospace; box-shadow: inset 0 0 0 1px #1F1F22; --stage-bg: #050506; }
+.raster__brand { flex-direction: column; gap: 14px; }
+.raster__logo { position: relative; isolation: isolate; font-family: var(--display); font-weight: 800; font-size: clamp(36px, 3.8vw, 52px); letter-spacing: -0.02em; line-height: 1; height: 1.05em; width: 4.6em; }
 .raster__ch { position: absolute; left: 0; top: 0; mix-blend-mode: screen; }
 .raster__ch--r { color: #FF2D55; transform: translate(-0.04em, 0); }
 .raster__ch--g { color: #00FF85; }
@@ -619,8 +559,8 @@ html.door-arrive body::after {
 .pcard--raster .pcard__go { background: #F2F2F2; color: #000000; border-radius: 6px; }
 
 /* Mamut a la medida: la tinta de Mamut y el glaciar */
-.pcard--medida { background: var(--ink); color: var(--ice); --sig-bg: #0B1724; }
-.medida-mark { width: 56px; height: auto; flex: none; }
+.pcard--medida { background: var(--ink); color: var(--ice); --stage-bg: #0B1724; }
+.medida-mark { width: clamp(64px, 6vw, 84px); height: auto; flex: none; }
 .medida-mark .fg { fill: var(--ice); }
 .medida-mark .hole { fill: var(--ink); }
 .pcard--medida .pcard__name { font-family: var(--display); font-weight: 800; font-size: clamp(22px, 2.4vw, 30px); }
@@ -631,16 +571,16 @@ html.door-arrive body::after {
 .pcard--medida .pcard__go { background: var(--amber); color: var(--ink); }
 
 /* Prodigia: tokens de su identidad (tema oscuro), fondo liso sin efectos */
-.pcard--prodigia { background: #0A0E17; color: #F4F6FB; --sig-bg: #0E1322; }
-.pro-mark { width: 48px; height: 48px; flex: none; }
-.pcard--prodigia .pcard__name { font-family: "Space Grotesk", var(--display); font-weight: 700; font-size: clamp(28px, 2.8vw, 38px); letter-spacing: -0.02em; }
+.pcard--prodigia { background: #0A0E17; color: #F4F6FB; --stage-bg: #0E1322; }
+.pro-mark { width: 64px; height: 64px; flex: none; }
+.pcard--prodigia .pcard__name { font-family: "Space Grotesk", var(--display); font-weight: 700; font-size: clamp(34px, 3.4vw, 46px); letter-spacing: -0.02em; }
 .pcard--prodigia .pcard__line { color: #A794FF; }
 .pcard--prodigia .pcard__what { color: #8892B0; }
 .pcard--prodigia .pcard__state { background: #171D34; color: #A794FF; }
 .pcard--prodigia .pcard__go { background: #6C4CF1; color: #FFFFFF; }
 
 /* Impromptu: carbón, chasis y ámbar */
-.pcard--impromptu { background: #1C1C1A; color: #E8E4DC; --sig-bg: #242422; }
+.pcard--impromptu { background: #1C1C1A; color: #E8E4DC; --stage-bg: #242422; }
 .pcard--impromptu .pcard__name { font-family: var(--text); font-weight: 800; letter-spacing: -0.04em; }
 .pcard--impromptu .pcard__line { color: #FF9F1C; }
 .pcard--impromptu .pcard__what { color: #A39F95; }
@@ -648,14 +588,14 @@ html.door-arrive body::after {
 .pcard--impromptu .pcard__go { background: #FF9F1C; color: #1C1C1A; }
 
 /* Velora: grafito, plata y blanco */
-.pcard--velora { background: #0E0F12; color: #E3E6EA; --sig-bg: #15171B; }
-.velora-logo { height: 32px; width: auto; }
+.pcard--velora { background: #0E0F12; color: #E3E6EA; --stage-bg: #15171B; }
+.velora-logo { height: 40px; width: auto; max-width: 100%; }
 .pcard--velora .pcard__line { color: #FFFFFF; }
 .pcard--velora .pcard__what { color: #9AA0A9; }
 .pcard--velora .pcard__state { background: #1A1C21; color: #BFC4CB; }
 
 /* Pincart: blanco, verde y el punto lima */
-.pcard--pincart { background: #FFFFFF; color: #17201B; font-family: "Instrument Sans", var(--text); box-shadow: inset 0 0 0 1px #E4E8E5; --sig-bg: #F5F7F6; }
+.pcard--pincart { background: #FFFFFF; color: #17201B; font-family: "Instrument Sans", var(--text); box-shadow: inset 0 0 0 1px #E4E8E5; --stage-bg: #F5F7F6; }
 .pcard--pincart .pcard__name { font-family: "Instrument Sans", var(--text); font-weight: 700; letter-spacing: -0.02em; }
 .pcard--pincart .pcard__line { color: #0E6B43; }
 .pcard--pincart .pcard__what { color: #5E6862; }
@@ -669,7 +609,7 @@ html.door-arrive body::after {
 .pcard--atria .pcard__state { background: #EAF1FF; color: #0A57D6; }
 
 /* Orime: grafito, papel y naranja; el logo es OR + una I hecha con una tira doblada + ME */
-.pcard--orime { background: #17181A; color: #F4F3EF; font-family: "Space Grotesk", var(--text); --sig-bg: #1E1F22; }
+.pcard--orime { background: #17181A; color: #F4F3EF; font-family: "Space Grotesk", var(--text); --stage-bg: #1E1F22; }
 .orime-logo { display: flex; align-items: center; gap: .14em; font-family: "Space Grotesk", var(--text); font-weight: 500; font-size: clamp(34px, 3.6vw, 48px); letter-spacing: .06em; line-height: 1; }
 .orime-i { position: relative; display: block; width: .48em; height: .96em; }
 .orime-i span { position: absolute; left: 0; width: 100%; height: 50%; }
@@ -685,13 +625,13 @@ html.door-arrive body::after {
   .pcard--w3 { grid-column: span 6; }
   .pcard--w4 { grid-column: span 6; }
   .pcard--fill-md { grid-column: span 12; }
-  .pcard--fill-md .sig { aspect-ratio: 3 / 1; }
+  .pcard--fill-md .pcard__stage { aspect-ratio: 3 / 1; }
 }
 @media (max-width: 760px) {
   .pcard--w3, .pcard--w4, .pcard--w6 { grid-column: span 12; }
-  .pcard--fill-md .sig { aspect-ratio: 2 / 1; }
+  .pcard--fill-md .pcard__stage, .pcard--w3 .pcard__stage { aspect-ratio: 2 / 1; }
   .pcard--wide { display: flex; flex-direction: column; gap: 20px; padding: clamp(20px, 2.4vw, 28px); }
-  .pcard--wide .sig { order: -1; aspect-ratio: 2 / 1; min-height: 0; max-height: 230px; }
+  .pcard--wide .pcard__stage { order: 0; aspect-ratio: 2 / 1; min-height: 0; max-height: 230px; }
 }
 @media (max-width: 600px) {
   .pcard__foot { flex-direction: column; align-items: flex-start; }

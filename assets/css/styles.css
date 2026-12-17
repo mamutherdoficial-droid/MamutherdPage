@@ -678,6 +678,7 @@ html.door-arrive body::after {
 .pcard--orime .pcard__line { color: #FF8A5C; font-weight: 500; font-size: clamp(18px, 1.8vw, 22px); }
 .pcard--orime .pcard__what { color: #A8A79F; max-width: 58ch; }
 .pcard--orime .pcard__state { background: #26272A; color: #F4F3EF; box-shadow: inset 0 0 0 1px #3A3C41; }
+.pcard--orime .pcard__go { background: #FF5B1F; color: #17181A; }
 
 /* ---------- Acomodo según el ancho ---------- */
 @media (max-width: 1100px) {

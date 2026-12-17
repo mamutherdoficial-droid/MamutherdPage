@@ -162,6 +162,7 @@
     var hero = one('.hero');
     if (hero) {
       revealTitle(one('.hero__title', hero), { immediate: true, delay: 0.15 }, calm);
+      gsap.from(one('.hero__kicker', hero), { autoAlpha: 0, y: calm ? 0 : 14, duration: 0.7, ease: EASE, delay: 0.05 });
       gsap.from(one('.hero__lead', hero), { autoAlpha: 0, y: calm ? 0 : 26, duration: 0.9, ease: EASE, delay: 0.55 });
       gsap.from($('.hero .btn'), { autoAlpha: 0, y: calm ? 0 : 20, duration: 0.7, ease: EASE, stagger: 0.1, delay: 0.75 });
 
@@ -255,13 +256,12 @@
       });
     }
 
-    /* Productos: las tarjetas entran en tanda; la foto de Antesala se acerca al aparecer */
-    var products = one('.products');
-    if (products) {
+    /* Productos (para tu negocio y para ti): las tarjetas entran en tanda */
+    $('.products').forEach(function (products) {
       revealTitle(one('h2', products), {}, calm);
       fadeUp(one('.products__head p', products), products, null, calm);
-      fadeUp($('.pcard', products), one('.pgrid', products), { y: calm ? 0 : 50, stagger: 0.12 }, calm);
-    }
+      fadeUp($('.pcard', products), one('.pgrid', products), { y: calm ? 0 : 50, stagger: 0.1 }, calm);
+    });
 
     /* Preguntas frecuentes */
     var faq = one('.faq');

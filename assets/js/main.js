@@ -81,6 +81,19 @@
     if (img.complete && img.naturalWidth === 0) drop(); else img.addEventListener('error', drop);
   });
 
+  /* Firmas de los productos: cada animación corre solo mientras su tarjeta se ve. */
+  var sigs = document.querySelectorAll('.sig');
+  if (sigs.length) {
+    if ('IntersectionObserver' in window) {
+      var sigObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { e.target.classList.toggle('is-on', e.isIntersecting); });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      sigs.forEach(function (el) { sigObs.observe(el); });
+    } else {
+      sigs.forEach(function (el) { el.classList.add('is-on'); });
+    }
+  }
+
   /* Menú: resalta la sección que se está viendo. */
   var links = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
   if (links.length && 'IntersectionObserver' in window) {

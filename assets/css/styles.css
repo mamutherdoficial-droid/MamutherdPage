@@ -671,6 +671,7 @@ html.door-arrive body::after {
 .pcard--pincart .pcard__line { color: #0E6B43; }
 .pcard--pincart .pcard__what { color: #5E6862; }
 .pcard--pincart .pcard__state { background: #E7F3EC; color: #0B5A38; }
+.pcard--pincart .pcard__go { background: #0E6B43; color: #FFFFFF; }
 
 /* Atria: tokens de su marca (papel, tinta, azul); el coral queda solo en el ícono, que es la asistente */
 .pcard--atria { background: #FFFFFF; color: #0B1B3F; box-shadow: inset 0 0 0 1px #C9DCFF; }

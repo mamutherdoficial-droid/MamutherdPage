@@ -125,6 +125,6 @@ cv.addEventListener('pointermove',e=>{if(!start)return;const dx=e.clientX-start[
   const vx=-(e.clientX-drag[0])*.008;yawT+=vx;vel=vx;lm=performance.now();pitchT=Math.max(.05,Math.min(1.2,pitchT+(e.clientY-drag[1])*.004));drag=[e.clientX,e.clientY];});
 const end=()=>{if(performance.now()-lm>90)vel=0;start=null;drag=null;};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
 const io=new IntersectionObserver(es=>{visible=es[0].isIntersecting;},{threshold:.05});io.observe(cv);
-place('flat',0);requestAnimationFrame(loop);setTimeout(autoplay,700);
+place('flat',0);try{renderer.compile(scene,cam);}catch(_){}requestAnimationFrame(loop);setTimeout(autoplay,700);
 return{go:(m)=>{auto=false;goTo(m);},destroy:()=>{alive=false;io.disconnect();renderer.dispose();}};
 }

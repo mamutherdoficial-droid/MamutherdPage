@@ -30,7 +30,7 @@ const VERS={prism:{cuts:[LEN/3,2*LEN/3],ang:120,mags:[[-12,9,1],[12,9,-1],[-12,L
             card:{cuts:[LEN/2],ang:180,mags:[[-12,22,1],[12,22,-1],[-12,LEN-22,-1],[12,LEN-22,1]]}};
 const tLines=v=>VERS[v].cuts.map(y=>[[-HW,y],[HW,y]]);
 
-const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});const SMALL=Math.min(screen.width,screen.height)<700||matchMedia('(pointer: coarse)').matches;renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,SMALL?1.5:2));
 renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.9;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();
@@ -40,7 +40,7 @@ const scene=new THREE.Scene();
  panel(30,12,0,19,0,0,Math.PI/2,2.2);panel(14,24,-29,4,6,Math.PI/2,0,1.6);panel(14,24,29,2,-8,-Math.PI/2,0,.7);panel(30,10,0,4,-29,0,0,.5);
  scene.environment=pm.fromScene(env,.03).texture;})();
 const cam=new THREE.PerspectiveCamera(28,1,5,5000);
-const key=new THREE.DirectionalLight(0xffffff,1.1);key.position.set(-120,260,160);key.castShadow=true;key.shadow.mapSize.set(2048,2048);
+const key=new THREE.DirectionalLight(0xffffff,1.1);key.position.set(-120,260,160);key.castShadow=true;key.shadow.mapSize.set(SMALL?1024:2048,SMALL?1024:2048);
 Object.assign(key.shadow.camera,{left:-200,right:200,top:200,bottom:-200,near:10,far:800});key.shadow.radius=6;key.shadow.bias=-.0004;scene.add(key);
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(2000,2000),new THREE.ShadowMaterial({opacity:.14}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
 const lin=h=>new THREE.Color(h).convertSRGBToLinear();
@@ -100,11 +100,11 @@ function place(m,t){if(m==='spoon'){show(spoon);spoon.pose(t);}else{const f=fold
   const k=m==='flat'?0:ez(Math.min(1,t*1.15));S.rotation.set(m==='spoon'?FLAT+(-.3-FLAT)*k:FLAT,0,0,'YXZ');
   stage.position.set(0,0,0);stage.updateMatrixWorld(true);const b2=new THREE.Box3().setFromObject(stage);const c2=b2.getCenter(new THREE.Vector3());
   stage.position.x=-c2.x;stage.position.z=-c2.z;stage.position.y=-b2.min.y-(m==='spoon'?26*k:0);stage.updateMatrixWorld(true);ground.position.y=-.3;
-  zoom=m==='spoon'?520-140*(1-k):m==='flat'?380:380-110*k;}
-let yaw=-.6,pitch=.5,spin=0;
+  zoom=m==='spoon'?520-140*(1-k):m==='flat'?380:380-110*k;lookY=look();}
+let yaw=-.6,pitch=.5,spin=0,lookY=0,yawT=-.6,pitchT=.5,vel=0,lm=0;
 function look(){const b=new THREE.Box3().setFromObject(stage);return (b.min.y+b.max.y)/2;}
 function draw(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;const pr=renderer.getPixelRatio();if(cv.width!==Math.round(w*pr)||cv.height!==Math.round(h*pr))renderer.setSize(w,h,false);
-  cam.aspect=w/h;const D=zoom*(w<600?1.25:1);cam.updateProjectionMatrix();cam.position.set(D*Math.cos(pitch)*Math.sin(yaw+spin),D*Math.sin(pitch)+10,D*Math.cos(pitch)*Math.cos(yaw+spin));cam.lookAt(0,look(),0);renderer.render(scene,cam);}
+  cam.aspect=w/h;const D=zoom*(w<600?1.25:1);cam.updateProjectionMatrix();cam.position.set(D*Math.cos(pitch)*Math.sin(yaw+spin),D*Math.sin(pitch)+10,D*Math.cos(pitch)*Math.cos(yaw+spin));cam.lookAt(0,lookY,0);renderer.render(scene,cam);}
 let mode='flat',cur=0,tw=null,queue=Promise.resolve(),auto=true,visible=true,alive=true;
 function tween(m,from,to,ms){return new Promise(res=>{tw={m,from,to,ms,t0:performance.now(),res};});}
 function goTo(target){queue=queue.then(async()=>{if(target===mode)return;if(mode!=='flat'&&cur>0)await tween(mode,cur,0,mode==='spoon'?2200:2600);mode='flat';cur=0;
@@ -115,15 +115,15 @@ async function autoplay(){while(alive&&auto){await goTo(seq[si%3]);si++;await ne
 let last=performance.now();
 function loop(now){if(!alive)return;const dt=Math.min(.05,(now-last)/1000);last=now;
   if(visible){if(tw){const k=Math.min(1,(now-tw.t0)/tw.ms);cur=tw.from+(tw.to-tw.from)*(k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2);place(tw.m,cur);if(k>=1){const r=tw.res;tw=null;r();}}
-    if(!drag)spin+=dt*.18;draw();}
+    if(!drag){spin+=dt*.18;if(Math.abs(vel)>1e-4){yawT+=vel;vel*=.92;}}const kk=1-Math.exp(-dt*25);yaw+=(yawT-yaw)*kk;pitch+=(pitchT-pitch)*kk;draw();}
   requestAnimationFrame(loop);}
 // arrastre: solo horizontal; el vertical queda para desplazar la página
 let drag=null,start=null;
-cv.addEventListener('pointerdown',e=>{start=[e.clientX,e.clientY,e.pointerId];});
+cv.addEventListener('pointerdown',e=>{start=[e.clientX,e.clientY,e.pointerId];vel=0;});
 cv.addEventListener('pointermove',e=>{if(!start)return;const dx=e.clientX-start[0],dy=e.clientY-start[1];
   if(!drag){if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)*1.2){drag=[e.clientX,e.clientY];try{cv.setPointerCapture(start[2]);}catch(_){} }else if(Math.abs(dy)>8){start=null;}return;}
-  yaw-=(e.clientX-drag[0])*.008;pitch=Math.max(.05,Math.min(1.2,pitch+(e.clientY-drag[1])*.004));drag=[e.clientX,e.clientY];});
-const end=()=>{start=null;drag=null;};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  const vx=-(e.clientX-drag[0])*.008;yawT+=vx;vel=vx;lm=performance.now();pitchT=Math.max(.05,Math.min(1.2,pitchT+(e.clientY-drag[1])*.004));drag=[e.clientX,e.clientY];});
+const end=()=>{if(performance.now()-lm>90)vel=0;start=null;drag=null;};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
 const io=new IntersectionObserver(es=>{visible=es[0].isIntersecting;},{threshold:.05});io.observe(cv);
 place('flat',0);requestAnimationFrame(loop);setTimeout(autoplay,700);
 return{go:(m)=>{auto=false;goTo(m);},destroy:()=>{alive=false;io.disconnect();renderer.dispose();}};

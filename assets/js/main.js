@@ -25,10 +25,9 @@
   }
 
   /* De cría a mamut: el mamut crece con el scroll.
-     Solo se activa si la persona no pidió reducir el movimiento y la pantalla tiene alto suficiente. */
+     Solo se activa si la pantalla tiene alto suficiente. */
   var grow = document.querySelector('.grow');
-  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (grow && !calm.matches && window.innerHeight >= 520 && window.CSS && CSS.supports('opacity', 'clamp(0, 1, 1)')) {
+  if (grow && window.innerHeight >= 520 && window.CSS && CSS.supports('opacity', 'clamp(0, 1, 1)')) {
     var levels = grow.querySelectorAll('.level');
     var members = grow.querySelectorAll('.grow__member');
     var current = -1;
@@ -82,7 +81,6 @@
   });
 
   /* Efectos de los logos: corren solo mientras se ven (.is-on). */
-  var calmFx = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fx = document.querySelectorAll('.raster__logo, [data-fx]');
   if (fx.length) {
     if ('IntersectionObserver' in window) {
@@ -98,7 +96,7 @@
   /* Nef: el punto del círculo es un ojo. Sigue el puntero; si nadie lo mueve, mira
      a su alrededor y parpadea de vez en cuando. */
   var pupil = document.querySelector('.nef-pupil');
-  if (pupil && !calmFx) {
+  if (pupil) {
     var eyeStage = pupil.closest('.pcard__stage');
     var ring = pupil.previousElementSibling;
     var R = 14, cur = { x: 0, y: 0 }, goal = { x: 0, y: 0 }, lastPointer = -1e9, nextLook = 0, blinkAt = 0, raf = 0;
@@ -131,7 +129,7 @@
      queda debajo como respaldo (sin WebGL, o si se pidió reducir el movimiento). */
   var o3 = document.querySelector('[data-orime3d]');
   var hasGL = function () { try { var c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl'))); } catch (e) { return false; } };
-  if (o3 && !calmFx && 'IntersectionObserver' in window && hasGL()) {
+  if (o3 && 'IntersectionObserver' in window && hasGL()) {
     var load = function (src) { return new Promise(function (ok, ko) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = ko; document.head.appendChild(s); }); };
     var o3Obs = new IntersectionObserver(function (entries) {
       if (!entries[0].isIntersecting) return;

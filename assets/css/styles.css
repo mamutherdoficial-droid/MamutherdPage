@@ -335,10 +335,6 @@ h3, dt { font-size: clamp(20px, 2.1vw, 26px); line-height: 1.15; letter-spacing:
 .lost__mamut { width: min(40vw, 220px); margin-left: auto; margin-right: var(--gutter); transform: scaleX(-1); }
 
 /* Sin movimiento */
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-}
 
 /* Utilidades */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -406,10 +402,6 @@ h3, dt { font-size: clamp(20px, 2.1vw, 26px); line-height: 1.15; letter-spacing:
 
 /* Pie */
 .foot__walker { width: 132px; height: auto; }
-
-@media (prefers-reduced-motion: reduce) {
-  .winter__snow { display: none; }
-}
 
 @media (max-width: 720px) {
   .peaks--far  { height: 30%; }
@@ -532,10 +524,6 @@ html.door-arrive body::after {
 @keyframes imp-k { 0%, 44% { opacity: 0; } 47%, 72% { opacity: 1; } 82%, 100% { opacity: 0; } }
 
 [data-fx]:not(.is-on) * { animation-play-state: paused !important; }
-@media (prefers-reduced-motion: reduce) {
-  .pcard--prodigia .pcard__stage .pcard__name, .pcard--prodigia .pcard__stage .pro-mark, .imp-n { animation: none; }
-  .imp-k { animation: none; opacity: 0; }
-}
 
 /* Mamut a la medida: un mamut camina por el borde de abajo (motion.js) */
 .medida__stage { padding-bottom: 64px; min-height: 210px; aspect-ratio: auto; max-height: none; }
@@ -621,7 +609,6 @@ html.door-arrive body::after {
   92% { transform: translate(0.22em, 0); clip-path: inset(14% 0 70% 0); }
   93% { transform: translate(0.04em, 0.02em); clip-path: inset(0); }
 }
-@media (prefers-reduced-motion: reduce) { .raster__logo, .raster__logo .raster__ch { animation: none; } }
 .raster__mode { position: relative; margin: 0; padding-left: 12px; font-family: var(--display); font-weight: 800; font-size: 15px; text-transform: uppercase; letter-spacing: .04em; color: var(--acc-text, var(--acc)); }
 .raster__mode::before { content: ""; position: absolute; left: 0; top: .1em; width: 4px; height: 1.05em; border-radius: 2px; background: var(--acc); }
 .pcard--raster .pcard__line { font-family: var(--display); font-weight: 800; font-size: clamp(17px, 1.6vw, 20px); letter-spacing: -0.01em; }
@@ -708,10 +695,6 @@ html.door-arrive body::after {
 }
 @media (max-width: 600px) {
   .pcard__foot { flex-direction: column; align-items: flex-start; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .pcard, .pcard__go span { transition: none; }
-  .pcard--link:hover { transform: none; }
 }
 
 /* Foto del invierno (generada con Higgsfield) */

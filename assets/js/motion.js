@@ -70,12 +70,12 @@
   }
 
   /* ================= Textos ================= */
-  function revealTitle(el, opts, calm) {
+  function revealTitle(el, opts) {
     if (!el) return;
     opts = opts || {};
     var trigger = opts.immediate ? null : { trigger: el, start: 'top 88%', end: 'bottom 6%', toggleActions: INOUT };
-    if (calm || !hasSplit) {
-      return gsap.from(el, { autoAlpha: 0, y: calm ? 0 : 40, duration: calm ? 0.9 : 0.9, ease: EASE, delay: opts.delay || 0, scrollTrigger: trigger });
+    if (!hasSplit) {
+      return gsap.from(el, { autoAlpha: 0, y: 40, duration: 0.9, ease: EASE, delay: opts.delay || 0, scrollTrigger: trigger });
     }
     gsap.set(el, { autoAlpha: 1 });
     SplitText.create(el, {
@@ -85,15 +85,14 @@
       }
     });
   }
-  function fadeUp(targets, trigger, extra, calm) {
+  function fadeUp(targets, trigger, extra) {
     if (!targets || targets.length === 0) return;
-    var base = { autoAlpha: 0, y: calm ? 0 : 34, duration: 0.8, ease: EASE, stagger: 0.1,
+    var base = { autoAlpha: 0, y: 34, duration: 0.8, ease: EASE, stagger: 0.1,
       scrollTrigger: { trigger: trigger, start: 'top 85%', end: 'bottom 8%', toggleActions: INOUT } };
-    if (calm) { extra = extra ? Object.assign({}, extra, { x: 0, y: 0, scale: 1 }) : null; }
     return gsap.from(targets, Object.assign(base, extra || {}));
   }
-  function drawRule(el, calm) {
-    if (!el || calm) return;
+  function drawRule(el) {
+    if (!el) return;
     return gsap.from(el, { scaleX: 0, transformOrigin: '0 50%', duration: 1.1, ease: 'power2.inOut',
       scrollTrigger: { trigger: el, start: 'top 90%', toggleActions: INOUT } });
   }
@@ -140,12 +139,11 @@
   }
 
   var mm = gsap.matchMedia();
-  mm.add({ full: '(prefers-reduced-motion: no-preference)', calm: '(prefers-reduced-motion: reduce)' }, function (ctx) {
-    var calm = ctx.conditions.calm;
+  mm.add('all', function () {
 
     /* Encabezado: se esconde al bajar y vuelve al subir. */
     var top = one('.top');
-    if (top && !calm) {
+    if (top) {
       gsap.from(top, { yPercent: -100, autoAlpha: 0, duration: 0.7, ease: EASE });
       var shown = true;
       ScrollTrigger.create({
@@ -161,13 +159,13 @@
     /* ---------- Inicio: el mamut llega caminando y saluda ---------- */
     var hero = one('.hero');
     if (hero) {
-      revealTitle(one('.hero__title', hero), { immediate: true, delay: 0.15 }, calm);
-      gsap.from(one('.hero__kicker', hero), { autoAlpha: 0, y: calm ? 0 : 14, duration: 0.7, ease: EASE, delay: 0.05 });
-      gsap.from(one('.hero__lead', hero), { autoAlpha: 0, y: calm ? 0 : 26, duration: 0.9, ease: EASE, delay: 0.55 });
-      gsap.from($('.hero .btn'), { autoAlpha: 0, y: calm ? 0 : 20, duration: 0.7, ease: EASE, stagger: 0.1, delay: 0.75 });
+      revealTitle(one('.hero__title', hero), { immediate: true, delay: 0.15 });
+      gsap.from(one('.hero__kicker', hero), { autoAlpha: 0, y: 14, duration: 0.7, ease: EASE, delay: 0.05 });
+      gsap.from(one('.hero__lead', hero), { autoAlpha: 0, y: 26, duration: 0.9, ease: EASE, delay: 0.55 });
+      gsap.from($('.hero .btn'), { autoAlpha: 0, y: 20, duration: 0.7, ease: EASE, stagger: 0.1, delay: 0.75 });
 
       var hw = one('.hero__walker', hero);
-      if (hw && !calm) {
+      if (hw) {
         var hwalk = walkCycle(hw);
         var arrive = gsap.timeline({ delay: 0.2 });
         var startX = function () { return -(hw.getBoundingClientRect().right + 40); };
@@ -205,67 +203,63 @@
     var winter = one('.winter');
     if (winter) {
       var a = one('.winter__a', winter), b = one('.winter__b', winter);
-      if (calm) {
-        revealTitle(a, {}, true); revealTitle(b, {}, true);
-      } else {
-        winter.classList.add('is-story');
-        var snow = makeSnow(one('.winter__snow', winter));
-        var boxes = { calf: one('.winter__walker--calf', winter), a: one('.winter__walker--a', winter), b: one('.winter__walker--b', winter) };
-        var walks = { calf: walkCycle(one('svg', boxes.calf), { swing: 17 }), a: walkCycle(one('svg', boxes.a)), b: walkCycle(one('svg', boxes.b)) };
-        var off = function (box) { return function () { return -(box.offsetLeft + box.offsetWidth + 60); }; };
-        var glow = one('.winter__glow', winter);
-        gsap.set(glow, { opacity: 0 });
-        gsap.set(b, { autoAlpha: 0 });
+      winter.classList.add('is-story');
+      var snow = makeSnow(one('.winter__snow', winter));
+      var boxes = { calf: one('.winter__walker--calf', winter), a: one('.winter__walker--a', winter), b: one('.winter__walker--b', winter) };
+      var walks = { calf: walkCycle(one('svg', boxes.calf), { swing: 17 }), a: walkCycle(one('svg', boxes.a)), b: walkCycle(one('svg', boxes.b)) };
+      var off = function (box) { return function () { return -(box.offsetLeft + box.offsetWidth + 60); }; };
+      var glow = one('.winter__glow', winter);
+      gsap.set(glow, { opacity: 0 });
+      gsap.set(b, { autoAlpha: 0 });
 
-        revealTitle(a, {}, false);
-        var story = gsap.timeline({ defaults: { ease: 'none' } });
-        stroll(story, boxes.calf, walks.calf, 0, 3.6, off(boxes.calf), 14);
-        story.to(a, { autoAlpha: 0, y: -40, duration: 0.6, ease: 'power2.in' }, 3.4)
-             .to(b, { autoAlpha: 1, duration: 0.01 }, 4)
-             .from(b, { y: 50, duration: 0.8, ease: EASE }, 4);
-        stroll(story, boxes.a, walks.a, 3.8, 3.6, off(boxes.a), 10);
-        stroll(story, boxes.b, walks.b, 4.2, 3.8, off(boxes.b), 12);
-        story.to(snow.state, { intensity: 0.18, duration: 3.5 }, 4.6)
-             .to(glow, { opacity: 1, duration: 3.5 }, 4.6)
-             .to(one('.peaks--far', winter), { xPercent: -4, duration: 10 }, 0)
-             .to(one('.peaks--near', winter), { xPercent: -9, duration: 10 }, 0)
-             /* la cría saluda a la manada */
-             .to(one('.w-trunk', boxes.calf), { rotation: -26, svgOrigin: '224 108', duration: 0.5, ease: 'power2.out' }, 8)
-             .to(one('.w-trunk', boxes.calf), { rotation: 0, svgOrigin: '224 108', duration: 0.9, ease: 'power2.inOut' }, 8.6)
-             .to({}, { duration: 0.6 }, 9.5);
+      revealTitle(a, {});
+      var story = gsap.timeline({ defaults: { ease: 'none' } });
+      stroll(story, boxes.calf, walks.calf, 0, 3.6, off(boxes.calf), 14);
+      story.to(a, { autoAlpha: 0, y: -40, duration: 0.6, ease: 'power2.in' }, 3.4)
+           .to(b, { autoAlpha: 1, duration: 0.01 }, 4)
+           .from(b, { y: 50, duration: 0.8, ease: EASE }, 4);
+      stroll(story, boxes.a, walks.a, 3.8, 3.6, off(boxes.a), 10);
+      stroll(story, boxes.b, walks.b, 4.2, 3.8, off(boxes.b), 12);
+      story.to(snow.state, { intensity: 0.18, duration: 3.5 }, 4.6)
+           .to(glow, { opacity: 1, duration: 3.5 }, 4.6)
+           .to(one('.peaks--far', winter), { xPercent: -4, duration: 10 }, 0)
+           .to(one('.peaks--near', winter), { xPercent: -9, duration: 10 }, 0)
+           /* la cría saluda a la manada */
+           .to(one('.w-trunk', boxes.calf), { rotation: -26, svgOrigin: '224 108', duration: 0.5, ease: 'power2.out' }, 8)
+           .to(one('.w-trunk', boxes.calf), { rotation: 0, svgOrigin: '224 108', duration: 0.9, ease: 'power2.inOut' }, 8.6)
+           .to({}, { duration: 0.6 }, 9.5);
 
-        ScrollTrigger.create({
-          trigger: winter, start: 'top top', end: '+=280%', pin: true, scrub: 0.8,
-          animation: story, invalidateOnRefresh: true,
-          onToggle: function (self) { if (self.isActive) snow.play(); }
-        });
-        ScrollTrigger.create({
-          trigger: winter, start: 'top bottom', end: 'bottom top',
-          onToggle: function (self) { if (self.isActive) snow.play(); else snow.pause(); }
-        });
-        lifeSigns(one('svg', boxes.calf));
-      }
+      ScrollTrigger.create({
+        trigger: winter, start: 'top top', end: '+=280%', pin: true, scrub: 0.8,
+        animation: story, invalidateOnRefresh: true,
+        onToggle: function (self) { if (self.isActive) snow.play(); }
+      });
+      ScrollTrigger.create({
+        trigger: winter, start: 'top bottom', end: 'bottom top',
+        onToggle: function (self) { if (self.isActive) snow.play(); else snow.pause(); }
+      });
+      lifeSigns(one('svg', boxes.calf));
     }
 
     /* Qué hacemos */
     var about = one('.about');
     if (about) {
-      revealTitle(one('.about__title', about), {}, calm);
+      revealTitle(one('.about__title', about), {});
       $('.about__cols > div', about).forEach(function (col) {
-        fadeUp([one('h3', col), one('p', col)], col, null, calm);
+        fadeUp([one('h3', col), one('p', col)], col, null);
       });
     }
 
     /* Productos (para tu negocio y para ti): las tarjetas entran en tanda */
     $('.products').forEach(function (products) {
-      revealTitle(one('h2', products), {}, calm);
-      fadeUp(one('.products__head p', products), products, null, calm);
-      fadeUp($('.pcard', products), one('.pgrid', products), { y: calm ? 0 : 50, stagger: 0.1 }, calm);
+      revealTitle(one('h2', products), {});
+      fadeUp(one('.products__head p', products), products, null);
+      fadeUp($('.pcard', products), one('.pgrid', products), { y: 50, stagger: 0.1 });
     });
 
     /* Mamut a la medida: un mamut cruza su recuadro caminando, mientras se ve */
     var mw = one('.medida-walk');
-    if (mw && !calm) {
+    if (mw) {
       var mstage = mw.parentElement, mwalk = walkCycle(one('svg', mw));
       gsap.set(mw, { left: 0 });
       var cross = gsap.fromTo(mw, { x: function () { return -mw.offsetWidth - 10; } },
@@ -282,18 +276,18 @@
     /* Preguntas frecuentes */
     var faq = one('.faq');
     if (faq) {
-      revealTitle(one('h2', faq), {}, calm);
-      fadeUp($('.faq details', faq), one('.faq__list', faq), { y: calm ? 0 : 20, stagger: 0.07 }, calm);
+      revealTitle(one('h2', faq), {});
+      fadeUp($('.faq details', faq), one('.faq__list', faq), { y: 20, stagger: 0.07 });
     }
 
     /* De cría a mamut: los tres caminan juntos al ritmo del scroll */
     var grow = one('.grow');
     if (grow) {
-      gsap.from(one('h2', grow), { autoAlpha: 0, y: calm ? 0 : 40, duration: 0.9, ease: EASE,
+      gsap.from(one('h2', grow), { autoAlpha: 0, y: 40, duration: 0.9, ease: EASE,
         scrollTrigger: { trigger: grow, start: 'top 70%', toggleActions: INOUT } });
       if (!grow.classList.contains('is-scrolly')) {
-        fadeUp($('.level', grow), one('.levels', grow), null, calm);
-      } else if (!calm) {
+        fadeUp($('.level', grow), one('.levels', grow), null);
+      } else {
         var herd = one('.grow__herd', grow), scene = one('.grow__scene', grow);
         var members = $('.grow__member', grow).map(function (m, i) {
           return { walk: walkCycle(one('svg', m), { swing: [18, 16, 14][i] }), steps: [30, 22, 16][i] };
@@ -313,26 +307,24 @@
     /* Lo que recibe un asociado: el sello rueda hasta su lugar */
     var gets = one('.gets');
     if (gets) {
-      revealTitle(one('h2', gets), {}, calm);
-      gsap.from(one('.seal', gets), calm
-        ? { autoAlpha: 0, duration: 0.9, scrollTrigger: { trigger: one('.seal', gets), start: 'top 92%', toggleActions: INOUT } }
-        : { autoAlpha: 0, scale: 0.4, rotation: -200, duration: 1.2, ease: 'back.out(1.4)', scrollTrigger: { trigger: one('.seal', gets), start: 'top 92%', toggleActions: INOUT } });
+      revealTitle(one('h2', gets), {});
+      gsap.from(one('.seal', gets), { autoAlpha: 0, scale: 0.4, rotation: -200, duration: 1.2, ease: 'back.out(1.4)', scrollTrigger: { trigger: one('.seal', gets), start: 'top 92%', toggleActions: INOUT } });
       $('.gets__list > div', gets).forEach(function (item) {
-        fadeUp([one('dt', item), one('dd', item)], item, { x: 0 }, calm);
+        fadeUp([one('dt', item), one('dd', item)], item, { x: 0 });
       });
     }
 
     /* Unirse: la manada avanza por el borde */
     var join = one('.join');
     if (join) {
-      revealTitle(one('h2', join), {}, calm);
-      fadeUp(one('.join__lead', join), one('.join__lead', join), null, calm);
-      fadeUp($('.join .btn'), one('.join .actions'), { y: 20 }, calm);
-      drawRule(one('.steps', join), calm);
-      fadeUp($('.steps li', join), one('.steps', join), { x: 40, y: 0, stagger: 0.14 }, calm);
+      revealTitle(one('h2', join), {});
+      fadeUp(one('.join__lead', join), one('.join__lead', join), null);
+      fadeUp($('.join .btn'), one('.join .actions'), { y: 20 });
+      drawRule(one('.steps', join));
+      fadeUp($('.steps li', join), one('.steps', join), { x: 40, y: 0, stagger: 0.14 });
 
       var parade = one('.parade', join);
-      if (parade && !calm) {
+      if (parade) {
         var track = one('.parade__track', parade);
         var pw = $('.parade__m svg', parade).map(function (svg, i) {
           var w = walkCycle(svg, { swing: [18, 16, 14][i] });
@@ -355,7 +347,7 @@
     var foot = one('.foot');
     if (foot) {
       var fw = one('.foot__walker', foot);
-      if (fw && !calm) {
+      if (fw) {
         var fwalk = walkCycle(fw);
         ScrollTrigger.create({
           trigger: foot, start: 'top 85%', once: true,
@@ -368,20 +360,20 @@
         gsap.set(fw, { x: -260 });
         lifeSigns(fw);
       }
-      fadeUp($('.foot__name, .foot__tag, .foot__nav a, .foot__contact a', foot), foot, { y: 18, stagger: 0.05 }, calm);
+      fadeUp($('.foot__name, .foot__tag, .foot__nav a, .foot__contact a', foot), foot, { y: 18, stagger: 0.05 });
     }
 
     /* ---------- Marca ---------- */
     var head = one('.page-head');
     if (head) {
-      revealTitle(one('h1', head), { immediate: true, delay: 0.15 }, calm);
-      gsap.from($('.page-head p, .page-head .btn'), { autoAlpha: 0, y: calm ? 0 : 24, duration: 0.8, ease: EASE, stagger: 0.12, delay: 0.5 });
+      revealTitle(one('h1', head), { immediate: true, delay: 0.15 });
+      gsap.from($('.page-head p, .page-head .btn'), { autoAlpha: 0, y: 24, duration: 0.8, ease: EASE, stagger: 0.12, delay: 0.5 });
       $('.kit__block').forEach(function (block) {
-        revealTitle(one('h2', block), {}, calm);
-        fadeUp(one(':scope > p', block), block, { delay: 0.1 }, calm);
+        revealTitle(one('h2', block), {});
+        fadeUp(one(':scope > p', block), block, { delay: 0.1 });
         var items = $('.tile, .swatch, .type, .film', block);
         if (items.length) {
-          var dy = calm ? 0 : 40;
+          var dy = 40;
           gsap.set(items, { autoAlpha: 0, y: dy });
           ScrollTrigger.batch(items, {
             start: 'top 92%', end: 'bottom 4%',
@@ -392,16 +384,16 @@
           });
         }
         var rules = one('.rules', block);
-        if (rules) { drawRule(rules, calm); fadeUp($('li', rules), rules, { y: 16, stagger: 0.07 }, calm); }
+        if (rules) { drawRule(rules); fadeUp($('li', rules), rules, { y: 16, stagger: 0.07 }); }
       });
     }
 
     /* ---------- 404 ---------- */
     var lost = one('.lost');
     if (lost) {
-      revealTitle(one('h1', lost), { immediate: true, delay: 0.15 }, calm);
-      gsap.from($('.lost p, .lost .btn'), { autoAlpha: 0, y: calm ? 0 : 24, duration: 0.8, ease: EASE, stagger: 0.12, delay: 0.5 });
-      if (!calm) gsap.from(one('.lost__mamut', lost), { x: 260, autoAlpha: 0, duration: 1.6, ease: 'power2.out', delay: 0.3 });
+      revealTitle(one('h1', lost), { immediate: true, delay: 0.15 });
+      gsap.from($('.lost p, .lost .btn'), { autoAlpha: 0, y: 24, duration: 0.8, ease: EASE, stagger: 0.12, delay: 0.5 });
+      gsap.from(one('.lost__mamut', lost), { x: 260, autoAlpha: 0, duration: 1.6, ease: 'power2.out', delay: 0.3 });
     }
 
     root.classList.add('anim-ready');

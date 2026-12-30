@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Velora · Tu inicio, a tu manera</title>
+<meta name="description" content="Velora le da vida a la pantalla de inicio de tu Android y al escritorio de tu PC. Gratis, en español y sin anuncios.">
+<meta property="og:title" content="Velora · Tu inicio, a tu manera"><meta property="og:description" content="Velora le da vida a la pantalla de inicio de tu Android y al escritorio de tu PC. Gratis, en español y sin anuncios."><meta property="og:type" content="website"><meta property="og:image" content="https://mamutherdpage.vercel.app/velora/velora-og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E0F12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Crect width='108' height='108' rx='24' fill='%230E0F12'/%3E%3Cg transform='translate(33.4 28.1) scale(.7)' fill='%239AA0A9'%3E%3Crect width='26' height='10' rx='5'/%3E%3Crect x='11' y='16' width='34' height='10' rx='5'/%3E%3Crect x='24' y='32' width='40' height='10' rx='5' fill='%23fff'/%3E%3Crect x='11' y='48' width='30' height='10' rx='5'/%3E%3Crect y='64' width='22' height='10' rx='5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;650;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=M+PLUS+Rounded+1c:wght@500&family=Pixelify+Sans:wght@500&family=Playfair+Display:wght@500&family=Space+Grotesk:wght@500&family=Syne:wght@500&display=swap&text=%200123456789%3ACMNaceijmnoprst%C3%A1%C3%BA">
+<style>
+/* Velora: tinta + plata fijas; --tono es "la elegida" y tiñe toda la página. Un solo look (oscuro de marca). */
+:root{--tinta:#0E0F12;--grafito:#1A1C21;--plata:#9AA0A9;--niebla:#ECEDEF;--claro:#F4F5F7;--suave:#A9AEB7;--tono:#8CC7DD;--sobre:#0E0F12;--g:clamp(20px,5vw,72px);--ola:52px;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
+body{margin:0;background:var(--tinta);color:var(--claro);font:400 17px/1.55 "Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:700;letter-spacing:-.04em;line-height:.98;text-wrap:balance}
+h2{font-size:clamp(40px,6.4vw,92px)}h3{font-size:clamp(24px,2.4vw,34px);line-height:1.08;letter-spacing:-.025em;font-weight:650}
+a{color:inherit}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:3px solid var(--tono);outline-offset:4px;border-radius:999px}
+section{position:relative;padding:clamp(88px,12vw,168px) calc(var(--g) + var(--ola)) clamp(88px,12vw,168px) var(--g)}
+.an{max-width:1240px;margin-inline:auto}.sub{max-width:54ch;color:var(--suave);font-size:clamp(17px,1.5vw,21px)}
+.pausa *,.pausa *::before,.pausa *::after{animation-play-state:paused!important}
+/* títulos que suben al entrar (sin JS se ven igual) */
+.js .sube>span{display:block;overflow:clip;overflow-clip-margin:.12em}.js .sube>span>i{display:block;font-style:normal;transition:transform .9s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--n,0)*90ms)}
+.js .sube:not(.ya)>span>i{transform:translateY(115%)}.sube i{font-style:normal}
+</style>
+</head>
+<body>
+
+<style>
+#intro{position:fixed;inset:0;z-index:60;background:#08090B;display:none}.js #intro.on{display:block}
+#intro canvas{position:absolute;inset:0;width:100%;height:100%}
+#saltar{position:absolute;right:20px;bottom:20px;min-height:44px;padding:0 20px;border-radius:99px;background:#ffffff14;color:#fff}
+#cortina{position:fixed;inset:0;z-index:50;background:var(--tono);color:var(--sobre);display:none;place-items:center;font-weight:700;font-size:clamp(44px,9vw,140px);letter-spacing:-.045em}
+#flood{position:fixed;inset:0;z-index:40;display:none;pointer-events:none}
+header{position:fixed;z-index:30;inset:0 0 auto;display:flex;align-items:center;gap:6px;padding:14px var(--g);color:var(--hc,#F4F5F7);transition:color .3s;pointer-events:none}
+header::before{content:"";position:absolute;inset:0 0 -22px;z-index:-1;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);mask-image:linear-gradient(#000 55%,transparent);-webkit-mask-image:linear-gradient(#000 55%,transparent)}header>*{pointer-events:auto}header .m{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:700;font-size:24px;letter-spacing:-.04em;margin-right:auto;min-height:44px}
+header svg{width:26px;height:30px}header button,header .cta{min-height:44px;padding:0 14px;display:flex;align-items:center;border-radius:99px;font-size:15px;text-decoration:none}
+header .cta{background:var(--claro);color:var(--tinta);font-weight:650;padding:0 18px}header button:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
+#ola{position:fixed;z-index:31;right:0;top:50%;transform:translateY(-50%);width:var(--ola);padding:14px 0;touch-action:none;color:var(--oc,#F4F5F7);transition:color .3s;user-select:none;-webkit-user-select:none}
+#ola{--oh:40px}@media(max-height:560px){#ola{--oh:28px}}#ola a{display:grid;place-items:center;height:var(--oh);text-decoration:none;font-weight:650;font-size:14px;position:relative}
+#ola b{font-weight:650;display:block;will-change:transform}#ola a[aria-current] b{color:var(--ocur,var(--tono))}
+#ola em{position:absolute;right:112px;font-style:normal;white-space:nowrap;padding:9px 18px;border-radius:99px;background:var(--claro);color:var(--tinta);opacity:0;pointer-events:none;font-size:16px}
+</style>
+<div id="intro" aria-hidden="true"><canvas></canvas><button id="saltar" tabindex="-1">Saltar</button></div>
+<div id="cortina" aria-hidden="true"></div><div id="flood" aria-hidden="true"></div>
+<header>
+  <a class="m" href="#inicio" aria-label="Velora, ir al inicio"><svg viewBox="0 0 64 74" fill="currentColor" aria-hidden="true"><g opacity=".5"><rect width="26" height="10" rx="5"/><rect x="11" y="16" width="34" height="10" rx="5"/><rect x="11" y="48" width="30" height="10" rx="5"/><rect y="64" width="22" height="10" rx="5"/></g><rect x="24" y="32" width="40" height="10" rx="5"/></svg>velora</a>
+  <button id="repetir">Ver la entrada</button><button id="pausa" aria-pressed="false">Pausar</button><a class="cta" href="#descargar">Descargar</a>
+</header>
+<nav id="ola" aria-label="Alfabeto de secciones"></nav>
+
+<main>
+<style>
+#inicio{min-height:100svh;padding-block:84px 36px;display:grid;align-items:center;overflow:clip;background:color-mix(in oklab,var(--tono) 13%,#0B0C0F);transition:background .5s}
+#fondo{position:absolute;inset:0;width:100%;height:100%}
+.dos{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,5vw,96px);align-items:center}
+#hora{font-size:clamp(18px,1.7vw,23px);color:var(--suave);margin-bottom:clamp(14px,2.4vh,30px)}#hora b{color:var(--claro);font-weight:500}
+h1{font-size:clamp(50px,8vw,124px);line-height:.93;letter-spacing:-.05em}
+#inicio .sub{margin-top:clamp(16px,2.6vh,30px);max-width:36ch}
+#menu{position:relative;height:min(66svh,640px);aspect-ratio:64/74;list-style:none;margin:0;padding:0}
+#menu a{position:absolute;left:0;border-radius:999px;text-decoration:none;display:flex;align-items:center;padding-left:calc(var(--u)*3.4);font-weight:650;font-size:calc(var(--u)*3.5);letter-spacing:-.025em;color:var(--tinta);background:linear-gradient(120deg,#E3E6EA,#9AA0A9 58%,#BFC4CB);overflow:hidden;white-space:nowrap;will-change:transform}
+#menu a::before{content:"";position:absolute;inset:0;background:var(--tono);opacity:var(--e,0)}#menu span{position:relative;transition:opacity .5s,transform .6s cubic-bezier(.16,1,.3,1)}.entra #menu{visibility:hidden}.entra #menu span{opacity:0;transform:translateX(-16px)}
+@media(max-width:820px){.dos{grid-template-columns:1fr;gap:26px}#menu{height:auto;width:min(100%,46svh);}#menu a{font-size:max(16px,calc(var(--u)*3.6))}#inicio{padding-top:76px}#repetir{display:none!important}}
+</style>
+<section id="inicio" data-t="oscuro">
+  <canvas id="fondo" aria-hidden="true"></canvas>
+  <div class="dos an">
+    <div><p id="hora"></p><h1 class="sube ya"><span><i>Tu inicio,</i></span><span><i>a tu manera.</i></span></h1>
+    <p class="sub">Una pantalla de inicio limpia para tu Android y un escritorio vivo para tu PC. Gratis, en español y sin anuncios.</p></div>
+    <ul id="menu"></ul>
+  </div>
+</section>
+
+<style>
+#pantallas{padding:0;height:340svh;background:var(--tinta)}
+.fija{position:sticky;top:0;height:100svh;overflow:clip;padding:84px calc(var(--g) + var(--ola)) 40px var(--g);display:flex;flex-direction:column}
+.fija .an{width:100%}.fija h2{font-size:clamp(36px,5.2vw,76px)}
+.cap{display:grid;margin-top:12px}.cap p{grid-area:1/1}.cap p+p{opacity:0}
+#sala{flex:1;position:relative;margin-top:20px}
+#marco{position:absolute;left:50%;top:50%;overflow:hidden;background:color-mix(in oklab,var(--tono) 34%,#0E0F12);box-shadow:0 0 0 2px #ffffff24,0 40px 90px #0009;transition:background .5s;color:color-mix(in oklab,var(--tono) 12%,#fff)}
+#marco>*{position:absolute;left:0;top:0;white-space:nowrap;line-height:1;transform-origin:0 0}
+#marco .luz{width:70%;aspect-ratio:1;border-radius:50%;background:color-mix(in oklab,var(--tono) 46%,#0E0F12);animation:luz 14s ease-in-out infinite alternate}
+@keyframes luz{from{transform:translate(70%,-46%)}to{transform:translate(24%,6%)}}
+#marco .sel{border-radius:99px;background:var(--tono)}#marco .eq{border-radius:99px;background:var(--sobre)}#marco .vent{border-radius:clamp(8px,1.2vw,16px);background:#0E0F12c9;box-shadow:0 0 0 1px #ffffff1c}#marco .dk{border-radius:26%;background:linear-gradient(140deg,#E3E6EA,#8b919b)}#marco .hz{width:100%;height:100%;image-rendering:pixelated}
+#marco .carp{display:grid;grid-template-columns:1fr 1fr;gap:12%;padding:2.2%;align-content:center;justify-items:center}.carp u{width:58%;aspect-ratio:1;border-radius:28%;background:#ffffff2e}.carp u:nth-child(2){background:var(--tono)}
+#base{position:absolute;left:50%;top:50%;height:12px;border-radius:0 0 99px 99px;background:linear-gradient(90deg,#5E646E,#E3E6EA 30%,#9AA0A9 70%,#5E646E)}
+.muestra{position:absolute;right:0;bottom:-28px;font-size:13px;color:var(--suave)}
+</style>
+<section id="pantallas" data-t="oscuro"><div class="fija"><div class="an">
+  <h2 class="sube"><span><i>De tu bolsillo</i></span><span style="--n:1"><i>a tu escritorio.</i></span></h2>
+  <div class="cap sub"><p>En el teléfono, una sola lista. Tus favoritas quedan abajo, donde llega el pulgar.</p><p>En el PC, un fondo que se mueve, widgets, una barra de apps y una isla arriba.</p></div></div>
+  <div id="sala"><div id="marco" role="img" aria-label="Animación: la pantalla de un teléfono con Velora se ensancha hasta ser un escritorio de PC con isla, widgets y barra de apps"></div><div id="base"></div><p class="muestra">Vista ilustrativa</p></div>
+</div></section>
+
+<style>
+#alfabeto{background:var(--tono);color:var(--sobre);min-height:100svh;padding-block:88px 30px;display:flex;flex-direction:column;transition:background .5s,color .3s}
+#alfabeto .an{width:100%}#alfabeto .sub{color:inherit;margin-top:20px}
+#nombres{flex:1;display:flex;flex-direction:column;justify-content:center;padding-block:20px;min-height:210px}
+#nombres p{font-weight:700;letter-spacing:-.05em;line-height:1.04;font-size:clamp(38px,min(8.6vw,10.5svh),132px);animation:entra .42s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n)*45ms)}
+#nombres p+p{opacity:.45}@keyframes entra{from{transform:translateX(-.5em) skewX(8deg);opacity:0}}
+#letras{display:flex;touch-action:pan-y;cursor:ew-resize;padding-top:120px;margin-top:-90px;user-select:none;-webkit-user-select:none}
+#letras span{flex:1;text-align:center;font-weight:650;font-size:clamp(12px,1.7vw,24px);padding-block:12px;will-change:transform}
+</style>
+<section id="alfabeto" data-t="tono"><div class="an"><h2 class="sube"><span><i>Todas tus apps,</i></span><span style="--n:1"><i>en un gesto.</i></span></h2>
+  <p class="sub">Arrastra sobre las letras. La ola sigue tu dedo y la lista salta sola.</p></div>
+  <div id="nombres" class="an" aria-hidden="true"></div><div id="letras" class="an" aria-hidden="true"></div>
+</section>
+
+<style>
+#buscar{background:var(--niebla);color:var(--tinta)}#buscar .sub{color:#4d535c}
+.dosb{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:48px clamp(32px,6vw,100px);align-items:center}
+#q{width:100%;margin-top:34px;height:84px;border:0;border-radius:99px;background:#fff;padding:0 34px;font-size:30px;font-weight:500;letter-spacing:-.02em;caret-color:var(--tinta)}
+#buscar :focus-visible{outline-color:var(--tinta)}
+#res{height:390px}#res div{height:62px;margin-bottom:16px;border-radius:99px;display:flex;align-items:center;padding:0 28px;font-size:25px;letter-spacing:-.02em;background:#cfd3d9;width:var(--w);margin-left:var(--x);animation:barra .5s cubic-bezier(.2,1.3,.4,1) both;animation-delay:calc(var(--n)*40ms)}
+#res div.si{background:var(--tono);color:var(--sobre)}#res b{font-weight:700}@keyframes barra{from{transform:translateX(-60px) scaleX(.5);opacity:0}}
+#estado{min-height:28px;margin-top:16px;color:#4d535c}
+</style>
+<section id="buscar" data-t="claro"><div class="an dosb"><div>
+  <h2 class="sube"><span><i>Dos letras</i></span><span style="--n:1"><i>y listo.</i></span></h2>
+  <p class="sub" style="margin-top:20px">Escribe con tilde o sin ella. En el PC lo abres con Alt + Espacio y también hace cuentas: prueba 15*3.</p>
+  <input id="q" type="text" autocomplete="off" spellcheck="false" aria-label="Prueba la búsqueda de Velora" placeholder="cá"><p id="estado" role="status"></p></div>
+  <div id="res"></div></div>
+</section>
+
+<style>
+#temas{padding-inline:0;background:color-mix(in oklab,var(--tono) 9%,#0B0C0F);transition:background .5s;overflow:clip}
+.pad{padding:0 calc(var(--g) + var(--ola)) 0 var(--g)}#temas .sub{margin-top:20px}
+.tira{position:relative;margin-top:clamp(32px,5vw,56px);--h:clamp(400px,64svh,600px);--w:calc(var(--h)*.4615);--k:calc(var(--w)/100);--hueco:18px}
+#cinta{display:flex;gap:var(--hueco);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:calc(50% - var(--w)/2);cursor:grab}#cinta::-webkit-scrollbar{display:none}#cinta.tira-ya{scroll-snap-type:none;cursor:grabbing}
+#cinta button{flex:none;width:var(--w);height:var(--h);scroll-snap-align:center;border-radius:calc(var(--k)*13);overflow:hidden;position:relative;background:#17181c;will-change:transform;cursor:inherit;-webkit-user-select:none;user-select:none}
+#cinta img,#cinta video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}#cinta button:focus-visible{border-radius:calc(var(--k)*13);outline-offset:-6px}
+#ui{position:absolute;left:50%;top:0;width:var(--w);height:var(--h);margin-left:calc(var(--w)/-2);pointer-events:none;color:var(--txt,#F3F4F6);font-family:var(--ff),"Schibsted Grotesk",sans-serif;border-radius:calc(var(--k)*13);overflow:hidden;box-shadow:0 0 0 2px #ffffff30,0 30px 80px #0008;background:linear-gradient(var(--velo) 0%,transparent 34%,transparent 48%,var(--velo) 100%)}
+#ui>*{position:absolute;left:0;top:0;line-height:1;white-space:nowrap;transform-origin:0 0;transition:transform .7s cubic-bezier(.2,1.15,.3,1),width .7s cubic-bezier(.2,1.15,.3,1),height .7s cubic-bezier(.2,1.15,.3,1),opacity .35s,background .35s,border-radius .5s}
+#ui .hr,#ui .fch,#ui .app{text-shadow:0 0 calc(var(--k)*2.4) var(--velo),0 0 calc(var(--k)*1.2) var(--velo)}#ui .hr{font-weight:500;font-variant-numeric:tabular-nums}#ui .fch{font-size:calc(var(--k)*4.6);font-weight:650;font-family:"Schibsted Grotesk",sans-serif}
+#ui .app{display:flex;align-items:center;font-size:calc(var(--k)*7.2);border-radius:calc(var(--k)*8);padding-left:calc(var(--k)*4)}#ui .app span{transition:opacity .3s}
+#ui .inf{border-radius:calc(var(--k)*7);background:var(--caja);font:500 calc(var(--k)*4.4)/1.5 "Schibsted Grotesk",sans-serif;padding:calc(var(--k)*5);white-space:normal;box-sizing:border-box}
+#ui .burb{border-radius:50%;background:var(--ac)}
+#ui .abc{font:600 calc(var(--k)*3.5)/1.62 "Schibsted Grotesk",sans-serif;text-align:center;white-space:pre}
+#disenos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:30px auto 0;padding:0 calc(var(--g) + 8px)}
+#disenos button{min-height:46px;padding:0 20px;border-radius:99px;background:#ffffff12;color:var(--claro);transition:background .3s,transform .35s cubic-bezier(.2,1.5,.4,1)}#disenos button[aria-pressed=true]{background:var(--tono);color:var(--sobre);font-weight:650;transform:scale(1.06)}
+#temanom{text-align:center;margin-top:20px;color:var(--suave);padding-inline:var(--g)}#temanom b{color:var(--claro);font-weight:650}
+.mas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:34px clamp(28px,4vw,64px);margin:clamp(64px,8vw,110px) 0 0}.mas dt{font-weight:650;font-size:21px;letter-spacing:-.015em;display:flex;align-items:center;gap:12px}.mas dt::before{content:"";width:22px;height:8px;border-radius:9px;background:var(--tono);flex:none}.mas dd{margin:8px 0 0;color:var(--suave);max-width:38ch}
+</style>
+<section id="temas" data-t="oscuro"><div class="pad"><div class="an"><h2 class="sube"><span><i>72 temas.</i></span><span style="--n:1"><i>Un toque.</i></span></h2>
+  <p class="sub">Tocas uno y cambian el fondo, la letra, el reloj y el color. Aquí también cambia el de toda la página. Estos doce son fondos reales de Velora para Android.</p></div></div>
+  <div class="tira"><div id="cinta" role="group" aria-label="Temas de Velora"></div><div id="ui" aria-hidden="true"></div></div>
+  <p id="temanom" role="status"></p>
+  <div id="disenos" role="group" aria-label="Diseños de inicio"></div>
+  <div class="pad"><dl class="an mas">
+    <div><dt>Modo reloj</dt><dd>El teléfono se vuelve un reloj de mesa, distinto en cada tema.</dd></div>
+    <div><dt>Música que se ve</dt><dd>Neón, Aura, Ecualizador, Parlante o Plasma mientras suena algo.</dd></div>
+    <div><dt>Notificaciones</dt><dd>Salen junto a cada app y las respondes desde ahí.</dd></div>
+    <div><dt>Apps ocultas</dt><dd>Se abren con dos dedos hacia arriba y el bloqueo del teléfono o una clave propia.</dd></div>
+    <div><dt>Carpetas y widgets</dt><dd>Los widgets se mueven y se ajustan en la misma pantalla.</dd></div>
+    <div><dt>Lo tuyo</dt><dd>Usa tu foto de fondo, arma tu tema y compártelo en un archivo.</dd></div>
+  </dl></div>
+</section>
+
+<style>
+#horizonte{background:#050506;min-height:max(100svh,660px);padding-block:104px 44px;display:flex;overflow:clip}
+#cielo{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+#horizonte .an{position:relative;width:100%;display:flex;flex-direction:column;justify-content:space-between;gap:28px;pointer-events:none}#horizonte::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#050506d0,transparent 46%,transparent 82%,#050506c8);pointer-events:none}#horizonte .txt{max-width:720px}#horizonte h2{font-size:clamp(35px,5.5vw,80px)}#horizonte .sub{margin-top:20px;max-width:40ch;color:#C9CDD4}
+#archivos{display:flex;flex-wrap:wrap;gap:12px;max-width:520px}
+#archivos button{pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;min-height:48px;padding:0 20px 0 12px;border-radius:99px;background:linear-gradient(120deg,#E3E6EA,#9AA0A9 70%,#BFC4CB);color:var(--tinta);font-weight:650;font-size:16px;display:flex;align-items:center;gap:10px;cursor:grab;will-change:transform;white-space:nowrap}
+#archivos button::before{content:"";width:20px;height:24px;border-radius:5px;background:var(--tono);clip-path:polygon(0 0,64% 0,100% 30%,100% 100%,0 100%)}#archivos button.lleva{cursor:grabbing;z-index:5}
+.aviso{position:absolute;top:0;display:flex;align-items:center;gap:14px;min-height:48px;padding:0 22px;border-radius:99px;background:#0E0F12ee;box-shadow:0 0 0 1px #ffffff24;font-size:15px;pointer-events:auto;white-space:nowrap;transition:padding .5s cubic-bezier(.2,1.5,.4,1)}.aviso.gana{padding-inline:30px 12px}
+.aviso button{flex:none;min-height:36px;padding:0 16px;border-radius:99px;background:var(--tono);color:var(--sobre);font-weight:650}.aviso button[hidden]{display:none}
+.real{font-size:13px;color:var(--suave)}
+@media(max-width:820px){#horizonte::before{background:none}#horizonte .an{gap:326px}.aviso{position:static;display:inline-flex;max-width:100%;padding:4px 18px;margin-bottom:14px;gap:10px;font-size:14px}.aviso.gana{padding-inline:16px 6px}.aviso span{min-width:0;overflow:hidden;text-overflow:ellipsis}.aviso button{padding:0 13px}#archivos{gap:8px}#archivos button{font-size:14px;min-height:46px;padding-right:15px}}
+</style>
+<section id="horizonte" data-t="oscuro"><canvas id="cielo" aria-hidden="true"></canvas><div class="an">
+  <div class="txt"><h2 class="sube"><span><i>Un agujero negro</i></span><span style="--n:1"><i>es tu papelera.</i></span></h2>
+    <p class="sub">Horizonte es un fondo de Velora para PC. Arrastra un archivo al centro y se lo traga. Si te arrepientes, sigue en la Papelera de Windows.</p></div>
+  <div><div class="aviso" id="aviso2"><span role="status">Arrastra un archivo o tócalo</span><button hidden>Devolver</button></div>
+    <div id="archivos"></div><p class="real" style="margin-top:16px">El agujero es el fondo de verdad, corriendo en tu navegador. Los archivos son de mentira.</p></div>
+</div></section>
+
+<style>
+#pc{background:var(--grafito)}#pc>.an>.sub{margin-top:22px}
+#e4{display:grid;grid-template-columns:minmax(0,1fr);place-items:center}.isla{position:relative;width:200px;height:46px;border-radius:30px;background:#0E0F12;color:var(--claro);box-shadow:0 0 0 1px #ffffff24,0 18px 50px #0007;overflow:hidden;transition:width .6s cubic-bezier(.2,1.35,.35,1),height .6s cubic-bezier(.2,1.35,.35,1);max-width:calc(100% - 36px);font-size:15px}
+.isla:focus-visible{border-radius:30px}.isla span{position:absolute;inset:0;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;animation:asoma .5s .12s both;white-space:nowrap}@keyframes asoma{from{opacity:0;transform:translateY(8px)}}
+.isla b{font-weight:650;font-size:1.25em;letter-spacing:-.02em}.isla small{display:block;font-size:14px;color:var(--suave);text-align:left}.isla em{font-style:normal;text-align:left}.isla i{display:flex;gap:4px;align-items:center;height:34px}.isla i u{width:5px;height:100%;border-radius:9px;background:var(--tono);animation:eq .9s ease-in-out infinite alternate;animation-delay:calc(var(--n)*-.23s)}@keyframes eq{from{transform:scaleY(.18)}}
+.isla .pt{width:44px;height:44px;border-radius:14px;background:var(--tono);flex:none}.isla .co{min-width:0;flex:1;overflow:hidden}.isla .tp{flex:1;height:9px;border-radius:9px;background:linear-gradient(90deg,var(--tono) 62%,#ffffff26 0)}
+#c6{cursor:pointer}#ciuh{position:absolute;left:24px;top:18px;margin:0!important;font-size:14px}#pc .looks{margin-top:clamp(64px,9vw,130px)}#pc .looks p{color:var(--suave);margin-top:14px;max-width:60ch;font-size:clamp(17px,1.5vw,21px)}
+</style>
+<section id="pc" data-t="oscuro"><div class="an">
+  <h2 class="sube"><span><i>Tu escritorio,</i></span><span style="--n:1"><i>con todo a la mano.</i></span></h2>
+  <p class="sub">Velora para PC se pone sobre tu Windows de siempre: tus íconos siguen ahí y funcionan igual.</p>
+  <div class="tres">
+    <div class="fila"><div><h3>La isla</h3><p>Una pieza pequeña arriba de la pantalla. Pasas el ratón y se abre.</p><ul><li>Hora, clima, batería, temporizador y tu próxima cita, con aviso.</li><li>La música y el volumen de cada app.</li><li>Notificaciones, descargas, Discord, y captura o grabación de pantalla.</li></ul></div>
+      <div class="esc" id="e4"><canvas id="c4" aria-hidden="true"></canvas><button class="isla" aria-label="La isla de Velora: toca para ver otra de sus hojas"></button></div></div>
+    <div class="fila"><div><h3>La barra y el buscador</h3><p>Tus apps ancladas y abiertas, con vista previa de cada ventana.</p><ul><li>Puede reemplazar a la barra de Windows, que vuelve al cerrar Velora.</li><li>Archivos recientes y tus escritorios de Windows, a un clic.</li><li>Alt + Espacio busca apps y archivos, hace cuentas y convierte monedas.</li></ul></div>
+      <div class="esc"><canvas id="c5" role="img" aria-label="Animación: una barra de apps cuyos íconos crecen y muestran la ventana de cada app"></canvas></div></div>
+    <div class="fila"><div><h3>Ciudad viva</h3><p>Un fondo en 3D con la hora y el clima de donde estás, con tráfico, semáforos y gente. Y la construyes tú.</p><ul><li>Pon, mueve y quita casas, edificios, parques y más.</li><li>Toca un lote de esta maqueta y verás crecer el edificio.</li><li>También hay obras de museo animadas, o pones tu imagen, GIF o video.</li></ul></div>
+      <div class="esc"><canvas id="c6" role="img" aria-label="Maqueta de ciudad: toca un lote para construir"></canvas><p id="ciuh"></p></div></div>
+  </div>
+  <div class="looks"><h3>16 looks completos y widgets para todo</h3><p>Del cuaderno a mano a la nave espacial, o pieza por pieza: forma, material, letra, reloj y colores. Hay widgets de música, clima, calendario, juegos, dinero y fotos, y puedes crear los tuyos. Tu look se guarda y se comparte en un archivo.</p></div>
+</div></section>
+
+<script id="fs" type="x-shader/x-fragment">
+precision highp float;
+uniform vec2 uRes;
+uniform vec3 uOff;
+uniform float uCam, uPhaseA, uPhaseB, uBlend, uTilt, uGlow, uBeat, uTwinkle;
+uniform vec3 uFire[8];
+uniform vec3 uSky[4];
+
+const float PERIOD = 9.0;
+const float INNER = 2.7, OUTER = 11.5;
+
+float hash(vec2 p) {
+  vec3 q = fract(vec3(p.xyx) * 0.1031);
+  q += dot(q, q.yzx + 33.33);
+  return fract((q.x + q.y) * q.z);
+}
+
+float ring(vec2 p, float wrap) {
+  vec2 i = floor(p), f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  float y0 = mod(i.y, wrap), y1 = mod(i.y + 1.0, wrap);
+  return mix(mix(hash(vec2(i.x, y0)), hash(vec2(i.x + 1.0, y0)), f.x),
+             mix(hash(vec2(i.x, y1)), hash(vec2(i.x + 1.0, y1)), f.x), f.y);
+}
+float gas(float r, float a, float phase) {
+  float w = 2.4 / pow(r, 1.5);
+  float u = (a - w * phase * PERIOD) / 6.2831853 + 8.0;
+  float n = ring(vec2(r * 2.1, u * 10.0), 10.0) * 0.45;
+  n += ring(vec2(r * 6.5, u * 22.0), 22.0) * 0.33;
+  n += ring(vec2(r * 17.0, u * 46.0), 46.0) * 0.22;
+  return n;
+}
+vec2 disk(vec3 hit, vec3 dir) {
+  float r = length(hit.xz);
+  if (r < INNER || r > OUTER) return vec2(0.0);
+  float a = atan(hit.z, hit.x);
+  float n = mix(gas(r, a, uPhaseA), gas(r, a, uPhaseB), uBlend);
+  float edge = smoothstep(INNER, INNER + 0.5, r) * (1.0 - smoothstep(OUTER * 0.5, OUTER, r));
+  vec3 spin = normalize(vec3(-hit.z, 0.0, hit.x));
+  float beta = 0.62 / sqrt(r);
+  float doppler = 1.0 / (1.0 + beta * dot(spin, dir));
+  float heat = pow(INNER / r, 1.35) * pow(doppler, 3.0);
+  float body = smoothstep(0.2, 0.85, n);
+  return vec2(edge * heat * (0.22 + 1.35 * body) * uGlow * (1.0 + 0.6 * uBeat),
+              edge * clamp(0.35 + body, 0.0, 0.96));
+}
+float stars(vec3 d) {
+  vec2 p = vec2(atan(d.z, d.x) * 38.0, asin(clamp(d.y, -1.0, 1.0)) * 38.0);
+  vec2 c = floor(p);
+  float h = hash(c + 71.0);
+  if (h < 0.80) return 0.0;
+  vec2 o = vec2(hash(c + 3.0), hash(c + 9.0)) * 0.7 + 0.15;
+  float s = 1.0 - smoothstep(0.0, 0.16, length(fract(p) - o));
+  return s * (0.45 + 0.55 * sin(uTwinkle * (0.6 + h) + h * 400.0)) * (0.25 + (h - 0.80) * 5.0);
+}
+float bayer2(vec2 a) { a = floor(a); return fract(a.x * 0.5 + a.y * a.y * 0.75); }
+float bayer(vec2 a) { return bayer2(a * 0.25) * 0.0625 + bayer2(a * 0.5) * 0.25 + bayer2(a); }
+
+void main() {
+  vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
+  uv = (uv - uOff.xy) * uOff.z;
+  float roll = -0.30;
+  uv = mat2(cos(roll), -sin(roll), sin(roll), cos(roll)) * uv;
+
+  vec3 pos = 14.0 * vec3(cos(uCam) * cos(uTilt), sin(uTilt), sin(uCam) * cos(uTilt));
+  vec3 fwd = normalize(-pos);
+  vec3 right = normalize(cross(fwd, vec3(0.0, 1.0, 0.0)));
+  vec3 up = cross(right, fwd);
+  vec3 vel = normalize(fwd * 1.15 + right * uv.x + up * uv.y);
+
+  float h2 = dot(cross(pos, vel), cross(pos, vel));
+  float light = 0.0, clear = 1.0, near = 99.0;
+  bool fell = false;
+  for (int i = 0; i < 120; i++) {
+    float r = length(pos);
+    near = min(near, r);
+    if (r < 1.0) { fell = true; break; }
+    if (r > 17.0 && dot(pos, vel) > 0.0) break;
+    float dt = clamp(0.13 * (r - 0.55), 0.05, 1.4);
+    vec3 prev = pos;
+    vel += -1.5 * h2 * pos / pow(r, 5.0) * dt;
+    pos += vel * dt;
+    if (prev.y * pos.y < 0.0) {
+      vec2 d = disk(mix(prev, pos, prev.y / (prev.y - pos.y)), normalize(vel));
+      light += d.x * clear;
+      clear *= 1.0 - d.y;
+      if (clear < 0.03) break;
+    }
+  }
+  if (!fell) light += exp(-abs(near - 1.52) * 16.0) * 0.55 * clear * (1.0 + uBeat);
+
+  float sky = 0.0;
+  if (!fell) {
+    vec3 d = normalize(vel);
+    float haze = 0.5 + 0.5 * sin(d.x * 3.1 + sin(d.y * 4.0 + 1.7) * 1.6 + d.z * 2.3);
+    sky = (stars(d) + haze * haze * 0.17) * clear;
+  }
+
+  float b = bayer(gl_FragCoord.xy);
+  light = 1.0 - exp(-light * 1.55);
+  vec3 col = vec3(0.0);
+  float step8 = floor(light * 7.0 + b * 0.98);
+  for (int i = 0; i < 8; i++) if (float(i) == step8) col = uFire[i];
+  if (step8 < 0.5) {
+    float step4 = floor(clamp(sky, 0.0, 1.0) * 3.0 + b * 0.98);
+    for (int i = 0; i < 4; i++) if (float(i) == step4) col = uSky[i];
+  }
+  gl_FragColor = vec4(col, 1.0);
+}
+</script>
+
+<style>
+#rapido{background:var(--tinta)}#rapido>.an>.sub{margin-top:22px}
+.tres{display:grid;gap:clamp(64px,9vw,130px);margin-top:clamp(56px,8vw,110px)}
+.fila{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:28px clamp(32px,6vw,100px);align-items:center}
+.fila:nth-child(2) .esc{order:-1}.fila p{color:var(--suave);margin-top:14px;max-width:48ch}.fila ul{margin:18px 0 0;padding:0;list-style:none}.fila li{padding:9px 0 9px 30px;position:relative}
+.fila li::before{content:"";position:absolute;left:0;top:18px;width:18px;height:7px;border-radius:9px;background:var(--tono)}
+.esc{height:clamp(270px,30vw,390px);position:relative;border-radius:28px;overflow:hidden;background:color-mix(in oklab,var(--tono) 17%,#121317);transition:background .5s}
+.esc canvas{position:absolute;inset:0;width:100%;height:100%}#fps{position:absolute;left:26px;bottom:20px;font-weight:700;font-size:clamp(68px,9vw,124px);letter-spacing:-.05em;line-height:1;margin:0;color:var(--claro);font-variant-numeric:tabular-nums}
+#fps small{display:block;font-size:15px;font-weight:400;letter-spacing:0;line-height:1.4;color:var(--suave);margin-top:6px}
+@media(max-width:860px){.fila:nth-child(2) .esc{order:0}}
+</style>
+<section id="rapido" data-t="oscuro"><div class="an">
+  <h2 class="sube"><span><i>Rápido, seguro</i></span><span style="--n:1"><i>y siempre creciendo.</i></span></h2>
+  <p class="sub">La pantalla de inicio es la app que más abres en el día. Por eso cuidamos estas tres cosas antes que cualquier adorno.</p>
+  <div class="tres">
+    <div class="fila"><div><h3>Optimización</h3><p>Velora se diseña para que se sienta fluida también en equipos de gama media.</p><ul><li>La lista aparece al instante y se actualiza después, sin hacerte esperar.</li><li>Los íconos se preparan una vez y se reutilizan.</li><li>En el PC, el fondo se detiene solo cuando una ventana lo tapa.</li></ul></div>
+      <div class="esc"><canvas id="c1" aria-hidden="true"></canvas><p id="fps"><span>–</span><small>cuadros por segundo, medidos ahora en esta página y en tu equipo</small></p></div></div>
+    <div class="fila"><div><h3>Seguridad</h3><p>Velora ve todas tus apps. Eso pide más cuidado que una app normal.</p><ul><li>En Android no pide permiso de internet: lo tuyo no sale del teléfono.</li><li>En el PC usa internet solo para lo que actives: clima, precios, tu calendario y medir la conexión.</li><li>Sin anuncios, sin cuentas y sin analítica.</li><li>Los permisos especiales son opcionales y te explicamos para qué sirven.</li></ul></div>
+      <div class="esc"><canvas id="c2" role="img" aria-label="Animación: puntos que rebotan dentro de una pantalla y nunca salen"></canvas></div></div>
+    <div class="fila"><div><h3>Funciones constantes</h3><p>Velora no se queda quieta. Llegan mejoras seguido y lo que pide la gente pesa en el orden.</p><ul><li>Lo más nuevo en el teléfono: 72 temas, modo reloj y efectos de música.</li><li>Lo más nuevo en el PC: construir tu ciudad y tus citas en la isla.</li><li>¿Te falta algo? <a href="#ideas">Cuéntanos tu idea</a>.</li></ul></div>
+      <div class="esc"><canvas id="c3" aria-hidden="true"></canvas></div></div>
+  </div></div>
+</section>
+
+<style>
+#estilos{background:var(--grafito)}#estilos .sub{margin-top:20px}
+#minis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,1.6vw,24px);margin-top:56px}
+#minis button{text-align:left;font-size:15px;color:var(--suave)}#minis button[aria-pressed=true]{color:var(--claro);font-weight:650}
+.mini{display:flex;flex-direction:column;justify-content:flex-end;gap:7%;aspect-ratio:9/19;border-radius:24px;padding:14% 12%;margin-bottom:12px;background:color-mix(in oklab,var(--c) 34%,#0E0F12);transition:transform .5s cubic-bezier(.2,1.4,.4,1),border-radius .5s;position:relative;overflow:hidden}
+button:hover .mini,button[aria-pressed=true] .mini{transform:translateY(-14px);border-radius:32px}
+.mini u{display:block;height:3.6%;border-radius:9px;background:color-mix(in oklab,var(--c) 25%,#fff);width:var(--w);transition:transform .5s cubic-bezier(.2,1.4,.4,1)}.mini u.k{background:var(--c)}button:hover .mini u.k,button[aria-pressed=true] u.k{transform:translateX(26%)}
+.mini::before{content:"";width:46%;height:7%;border-radius:9px;background:color-mix(in oklab,var(--c) 25%,#fff);position:absolute;top:9%;left:12%}
+.zurdo u{align-self:flex-end}.zurdo::before{left:auto;right:12%}.zurdo:is(*) u.k{--s:-1}button:hover .zurdo u.k,button[aria-pressed=true] .zurdo u.k{transform:translateX(-26%)}
+.dia{background:color-mix(in oklab,var(--c) 26%,#fff)}.dia u,.dia::before{background:color-mix(in oklab,var(--c) 40%,#0E0F12)}
+.ico u{margin-left:22%;box-shadow:none;position:relative;overflow:visible}.ico u::before{content:"";position:absolute;left:-26px;top:50%;width:15px;height:15px;border-radius:5px;background:inherit;transform:translateY(-50%)}
+.gran::before{width:76%;height:20%;border-radius:14px}.cent{align-items:center}.cent::before{left:27%}
+@media(max-width:820px){#minis{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:34px}.mini{border-radius:18px}}
+</style>
+<section id="estilos" data-t="oscuro"><div class="an"><h2 class="sube"><span><i>Un símbolo.</i></span><span style="--n:1"><i>Todos los estilos.</i></span></h2>
+  <p class="sub">Toca uno y mira cómo cambia toda la página. La barra del centro es tuya.</p><div id="minis"></div></div>
+</section>
+
+<style>
+#ideas{background:var(--niebla);color:var(--tinta)}#ideas .sub{color:#4d535c;margin-top:20px}#ideas :focus-visible{outline-color:var(--tinta)}
+#ideas form{background:#fff;border-radius:36px;padding:clamp(20px,3vw,38px)}#tipo{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0 0 16px}#tipo legend{padding:0;margin-bottom:12px;font-weight:650}
+#tipo label{position:relative;min-height:44px;display:flex;align-items:center;padding:0 20px;border-radius:99px;background:var(--niebla);cursor:pointer;transition:background .25s,transform .35s cubic-bezier(.2,1.5,.4,1)}
+#tipo input{position:absolute;opacity:0;inset:0}#tipo label:has(:checked){background:var(--tono);color:var(--sobre);transform:translateX(6px)}#tipo label:has(:focus-visible){outline:3px solid var(--tinta);outline-offset:2px}
+#idea{display:block;width:100%;min-height:150px;resize:vertical;border:0;border-radius:22px;background:var(--niebla);padding:18px 22px;font-size:18px;margin:10px 0 16px}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:99px;background:var(--tinta);color:#fff;font-weight:650;text-decoration:none;transition:padding .4s cubic-bezier(.2,1.5,.4,1)}.bt:hover{padding-inline:28px 48px}
+#ideas .fin{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}#aviso{font-size:15px;color:#4d535c;margin-top:12px}#copiar{min-height:44px;text-decoration:underline;text-underline-offset:4px}
+</style>
+<section id="ideas" data-t="claro"><div class="an dosb"><div>
+  <h2 class="sube"><span><i>Velora también</i></span><span style="--n:1"><i>se hace contigo.</i></span></h2>
+  <p class="sub">Sugerencias, recomendaciones o eso que te molesta de tu inicio de siempre: todo sirve. Lo leemos nosotros, no un robot.</p></div>
+  <form id="f"><fieldset id="tipo"><legend>¿Qué nos quieres contar?</legend>
+    <label><input type="radio" name="t" id="t1" value="una idea" checked>Una idea</label><label><input type="radio" name="t" id="t2" value="una recomendación">Una recomendación</label><label><input type="radio" name="t" id="t3" value="una falla">Una falla</label></fieldset>
+    <label for="idea">Tu mensaje</label><textarea id="idea" placeholder="Me gustaría que Velora…"></textarea>
+    <div class="fin"><a class="bt" id="enviar" target="_blank" rel="noopener" href="https://wa.me/573204871882">Seguir en WhatsApp</a><button type="button" id="copiar">Copiar mensaje</button></div>
+    <p id="aviso" role="status">Se abre WhatsApp con tu mensaje listo. También en mamutherdoficial@gmail.com</p></form></div>
+</section>
+
+<style>
+#descargar{background:var(--tono);color:var(--sobre);transition:background .5s,color .3s;overflow:clip}#descargar .sub{color:inherit;margin-top:20px}
+.op{display:grid;gap:18px;margin-top:52px}.op a{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:clamp(92px,11vw,150px);padding:10px clamp(26px,4vw,60px);border-radius:999px;background:var(--tinta);color:var(--claro);text-decoration:none;width:78%;transition:width .7s cubic-bezier(.2,1.3,.4,1),margin .7s cubic-bezier(.2,1.3,.4,1)}
+.op a+a{margin-left:14%}.op a:hover,.op a:focus-visible{width:100%;margin-left:0}.op em{font-style:normal}.op b{font-size:clamp(32px,5.6vw,80px);letter-spacing:-.045em;line-height:1}.op span{text-align:right;line-height:1.35;font-size:clamp(14px,1.4vw,19px)}
+.preg{margin-top:clamp(64px,8vw,110px);max-width:860px}details{border-top:2px solid color-mix(in srgb,currentColor 30%,transparent)}summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;font-weight:650;font-size:21px;letter-spacing:-.015em;position:relative}summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:0;top:30px;width:26px;height:9px;border-radius:9px;background:currentColor;transition:transform .4s cubic-bezier(.2,1.5,.4,1)}[open] summary::after{transform:translateX(-12px)}details p{padding:0 40px 24px 0;max-width:62ch}
+#descargar :focus-visible{outline-color:currentColor}@media(max-width:600px){.op a{width:100%;margin-left:0!important}}
+footer{padding:64px calc(var(--g) + var(--ola)) 40px var(--g);background:var(--tinta)}footer .an{display:flex;flex-wrap:wrap;gap:28px 48px;justify-content:space-between;align-items:end}footer a{display:inline-flex;align-items:center;min-height:44px}footer p{color:var(--suave)}footer .g{font-weight:700;font-size:clamp(28px,3.4vw,46px);letter-spacing:-.04em;color:var(--claro);line-height:1.1}
+</style>
+<section id="descargar" data-t="tono"><div class="an"><h2 class="sube"><span><i>Elige dónde</i></span><span style="--n:1"><i>empezar.</i></span></h2>
+  <p class="sub">Son dos programas gratuitos y cada uno funciona por su cuenta. Sin anuncios, sin cuentas y sin registro.</p>
+  <div class="op"><a data-f="Velora-Android.apk" href="https://github.com/jjacobolalvarez34-rgb/velora/releases/latest/download/Velora-Android.apk"><b>Android</b><span>Descargar APK, <em>64 MB</em><br>Android 8 o más reciente</span></a><a data-f="Velora-PC.zip" href="https://github.com/jjacobolalvarez34-rgb/velora/releases/latest/download/Velora-PC.zip"><b>Windows</b><span>Descargar ZIP, <em>11 MB</em><br>Versión de prueba, Windows 10 u 11</span></a></div>
+  <div class="preg"><details open><summary>¿Cómo la instalo en Android?</summary><p>Descarga el APK y ábrelo. Si el teléfono lo pide, permite instalar apps desde tu navegador. Después pulsa el botón de inicio, elige Velora y luego Siempre.</p></details>
+  <details><summary>¿Cómo la instalo en el PC?</summary><p>Descarga el ZIP, descomprime toda la carpeta y abre Velora.exe. Una guía de cinco pasos te deja el escritorio a tu gusto. Necesita Windows 10 (2018 en adelante) o Windows 11, de 64 bits.</p></details>
+  <details><summary>Windows dice que protegió mi PC. ¿Qué hago?</summary><p>Sale porque la versión de prueba todavía no está firmada. Toca Más información y luego Ejecutar de todas formas.</p></details>
+  <details><summary>¿Velora cambia mi sistema?</summary><p>No. El teléfono sigue con su Android y el PC con su Windows. Tus ajustes, archivos y apps siguen igual.</p></details>
+  <details><summary>¿Cómo vuelvo a lo de antes?</summary><p>En Android entras a Ajustes, Apps, App de inicio predeterminada, y eliges la anterior. En el PC apagas Velora desde sus ajustes y borras la carpeta.</p></details>
+  <details><summary>¿Tengo que dar permisos especiales?</summary><p>No para lo esencial. Leer notificaciones, buscar contactos, ver el tiempo de uso o mover los efectos con el sonido son opcionales, y cada uno explica para qué es antes de pedirlo.</p></details>
+  <details><summary>¿Hay para iPhone o Mac?</summary><p>No. Velora es para Android y Windows.</p></details></div></div>
+</section>
+</main>
+<footer id="mamut" data-t="oscuro"><div class="an"><div><p>Un producto de</p><a class="g" href="/" style="text-decoration:none">Mamut Herd</a></div><p>WhatsApp 320 487 1882<br>mamutherdoficial@gmail.com<br>© 2026 Mamut Herd</p></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],R=document.documentElement;R.classList.add('js');
+const lerp=(a,b,t)=>a+(b-a)*t,cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),gau=(d,s)=>Math.exp(-d*d/(2*s*s)),
+ sal=t=>1-Math.pow(1-t,4),ent=t=>t<.5?8*t**4:1-Math.pow(-2*t+2,4)/2,tramo=(t,a,b)=>cl((t-a)/(b-a));
+const guarda=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){return null}};
+
+/* ---------- tono: la elegida ---------- */
+const TONOS=[['Hielo','#8CC7DD',''],['Cobalto','#3B5BDB','gran'],['Musgo','#3F7D5A','ico'],['Ámbar','#E3A23B','zurdo'],['Coral','#E0684B','dia'],['Lavanda','#9B8AE6','cent']],ESTILO=['solo texto','reloj grande','con íconos','zurdo','de día','centrado'];
+let tono,rgb=[140,199,221];
+function ponTono(c,rec){tono=c;rgb=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));const l=rgb.map(v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4),L=.2126*l[0]+.7152*l[1]+.0722*l[2];
+ R.style.setProperty('--tono',c);R.style.setProperty('--sobre',L>.2?'#0E0F12':'#FFFFFF');$$('#minis button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));if(rec)guarda('velora-tono',c);pinta&&pinta()}
+let pinta=null;
+
+/* ---------- un solo reloj para toda la página: solo trabaja lo que se ve ---------- */
+let pausado=false,T=0,ant=0,listo=false;const tareas=[];
+const cada=(el,fn)=>{const o={el,fn,ve:false};tareas.push(o);new IntersectionObserver(e=>{o.ve=e[e.length-1].isIntersecting}).observe(el)};
+function vuelta(ms){const dt=Math.min(.05,(ms-ant)/1000||0);ant=ms;if(!pausado)T+=dt;for(const o of tareas)if(o.ve)o.fn(T,dt,ms);requestAnimationFrame(vuelta)}
+const lienzo=(c)=>{const x=c.getContext('2d'),r=Math.min(2,devicePixelRatio||1);const m=()=>{const w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*r)||c.height!==Math.round(h*r)){c.width=Math.round(w*r);c.height=Math.round(h*r)}x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,w,h);return[x,w,h]};return m};
+const pil=(x,a,b,w,h,r=h/2)=>{if(w<=0||h<=0)return;x.beginPath();x.roundRect(a,b,w,h,Math.min(r,w/2,h/2));x.fill()};
+const azar=n=>{const s=Math.sin(n*127.1)*43758.5453;return s-Math.floor(s)};
+
+/* ---------- textos y listas ---------- */
+const SEC=[['A','Alfabeto','alfabeto'],['B','Buscar','buscar'],['D','Descargar','descargar'],['E','Estilos','estilos'],['F','Fondos y temas','temas'],['H','Horizonte','horizonte'],['I','Inicio','inicio'],['P','Pantallas','pantallas'],['R','Rápido y seguro','rapido'],['T','Tus ideas','ideas'],['W','Windows','pc']];
+$('#ola').innerHTML=SEC.map(s=>`<a href="#${s[2]}" aria-label="${s[1]}" draggable="false"><em>${s[1]}</em><b>${s[0]}</b></a>`).join('');
+const MENU=[['Pantallas','pantallas'],['Fondos y temas','temas'],['Para Windows','pc'],['Tus ideas','ideas'],['Descargar','descargar']];
+$('#menu').innerHTML=MENU.map(m=>`<li><a href="#${m[1]}"><span>${m[0]}</span></a></li>`).join('');
+$('#minis').innerHTML=TONOS.map((t,i)=>`<button data-c="${t[1]}" style="--c:${t[1]}"><span class="mini ${t[2]}">${[62,80,94,70,52].map((w,j)=>`<u class="${j==2?'k':''}" style="--w:${w*.8}%"></u>`).join('')}</span>${t[0]}, ${ESTILO[i]}</button>`).join('');
+const h=new Date().getHours(),porHora=h<5?1:h<9?4:h<12?3:h<16?0:h<18?2:h<21?5:1;
+const guardado=guarda('velora-tono');ponTono(TONOS.some(t=>t[1]===guardado)?guardado:TONOS[porHora][1]);
+const reloj=()=>{const d=new Date();$('#hora').innerHTML=`<b>${d.toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'})}</b> · ${d.toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long'})}`};reloj();setInterval(reloj,10000);
+
+/* ---------- menú = logo ---------- */
+const BX=[26,29.4,30,25.4,22],menu=$('#menu'),pm=$$('#menu a');let pico=2,meta=2,manda=0;const RONDA=[2,3,2,1,2,4,2,0];
+function geo(i,p,u){const g=gau(i-p,.8);return[24*g*u,16*i*u,(BX[i]+10*g)*u,10*u,g]}
+const setPico=y=>{const u=menu.clientWidth/64;meta=cl((y-menu.getBoundingClientRect().top-5*u)/(16*u),0,4);manda=T+4};
+$('#inicio').addEventListener('pointermove',e=>{if(e.pointerType==='mouse')setPico(e.clientY)});
+pm.forEach((a,i)=>a.addEventListener('focus',()=>{meta=i;manda=T+6}));
+let U=0;function dibMenu(t,dt){if(t>manda&&!pausado)meta=RONDA[Math.floor(t/2.4)%8];pico+=(meta-pico)*(1-Math.exp(-dt*8));const u=menu.clientWidth/64;if(u!==U){U=u;menu.style.setProperty('--u',u+'px')}
+ pm.forEach((a,i)=>{const[x,y,w,hh,g]=geo(i,pico,u);a.style.cssText=`width:${w.toFixed(1)}px;height:${hh.toFixed(1)}px;transform:translate(${x.toFixed(1)}px,${y.toFixed(1)}px);--e:${cl(g*1.25-.2).toFixed(3)};color:${g>.62?'var(--sobre)':'#0E0F12'}`})}
+
+/* ---------- fondo vivo del inicio ---------- */
+const lf=lienzo($('#fondo'));let my=-1,myS=.5;$('#inicio').addEventListener('pointermove',e=>my=e.clientY/innerHeight);
+function dibFondo(t){const[x,w,H]=lf(),n=Math.ceil(H/34)+1,c1=(.5+.62*Math.sin(t*.31))*H;myS+=((my<0?.5:my)-myS)*.07;
+ for(let i=0;i<n;i++){const y=i*34+8,k=Math.max(gau(y-c1,70),my<0?0:gau(y-myS*H,60)),dx=k*90;let a=-160+azar(i)*90;
+  for(let j=0;a<w;j++){const l=50+azar(i*31+j)*170;x.fillStyle=k>.05?`rgba(${rgb},${.05+.17*k})`:'rgba(255,255,255,.035)';pil(x,a+dx,y,l,10);a+=l+20}}}
+cada($('#inicio'),(t,dt)=>{dibMenu(t,dt);dibFondo(t)});
+
+/* ---------- abrir una sección como si fuera una app ---------- */
+const cortina=$('#cortina');let abriendo=false;
+async function ir(id,desde){const el=document.getElementById(id);if(!el||abriendo)return;const salto=()=>{window.scrollTo({top:el.getBoundingClientRect().top+scrollY,behavior:'instant'});el.tabIndex=-1;el.focus({preventScroll:true});el.style.outline='none';try{history.replaceState(null,'','#'+id)}catch(e){}};
+ if(pausado||!cortina.animate)return salto();abriendo=true;const r=desde.getBoundingClientRect(),W=innerWidth,H=innerHeight,s=SEC.find(s=>s[2]===id);
+ cortina.textContent=s?s[1]:'';cortina.style.display='grid';const a=`inset(${r.top}px ${W-r.right}px ${H-r.bottom}px ${r.left}px round 99px)`,b='inset(0px 0px 0px 0px round 0px)';
+ try{await cortina.animate({clipPath:[a,b]},{duration:560,easing:'cubic-bezier(.6,0,.1,1)',fill:'forwards'}).finished;salto();await cortina.animate({clipPath:[b,`inset(0px 0px ${H}px 0px round 0px 0px 90px 90px)`]},{duration:620,delay:120,easing:'cubic-bezier(.7,0,.15,1)',fill:'forwards'}).finished}catch(e){salto()}
+ cortina.style.display='none';cortina.getAnimations().forEach(a=>a.cancel());abriendo=false}
+let tapado=0;document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();if(performance.now()-tapado<500)return;ir(a.hash.slice(1),a)});
+
+/* ---------- alfabeto lateral ---------- */
+const ola=$('#ola'),oa=$$('#ola a');let oy=-1,ok=0,oult=0;const oh=()=>oa[0].offsetHeight||40,oi=()=>cl(Math.floor((oult-14)/oh()),0,oa.length-1);
+const omueve=e=>{oy=oult=e.clientY-ola.getBoundingClientRect().top};
+ola.addEventListener('pointermove',omueve);ola.addEventListener('pointerdown',e=>{omueve(e);if(e.pointerType!=='mouse')ola.setPointerCapture(e.pointerId)});
+ola.addEventListener('pointerleave',()=>oy=-1);ola.addEventListener('pointercancel',()=>oy=-1);
+ola.addEventListener('pointerup',e=>{if(e.pointerType==='mouse')return;const i=oi();oy=-1;tapado=performance.now();ir(SEC[i][2],oa[i])});
+cada(ola,(t,dt)=>{const meta=oy<0?0:1;ok+=(meta-ok)*(1-Math.exp(-dt*14));if(ok<.002&&!meta){if(ok){ok=0;oa.forEach(a=>{a.lastChild.style.transform='';a.firstChild.style.opacity=0})}return}
+ const act=oi(),al=oh();oa.forEach((a,i)=>{const g=gau(oult-14-(i+.5)*al,46)*ok;a.lastChild.style.transform=`translateX(${-56*g}px) scale(${1+1.1*g})`;a.firstChild.style.opacity=i===act?ok:0})});
+const zonas=$$('[data-t]'),COL={oscuro:['#F4F5F7','var(--tono)'],claro:['#0E0F12','#0E0F12'],tono:['var(--sobre)','var(--sobre)']};
+function zona(){const en=y=>zonas.find(z=>{const r=z.getBoundingClientRect();return r.top<=y&&r.bottom>y})||zonas[0],a=en(36),b=en(innerHeight/2);R.style.setProperty('--hc',COL[a.dataset.t][0]);R.style.setProperty('--oc',COL[b.dataset.t][0]);R.style.setProperty('--ocur',COL[b.dataset.t][1]);oa.forEach((x,i)=>SEC[i][2]===b.id?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current'))}
+let zp=0;addEventListener('scroll',()=>{if(!zp)zp=requestAnimationFrame(()=>{zp=0;zona()})},{passive:true});addEventListener('resize',zona);zona();
+const ver=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('ya');ver.unobserve(e.target)}}),{threshold:.2});$$('.sube:not(.ya)').forEach(e=>ver.observe(e));
+
+/* ---------- Horizonte: el mismo sombreador del fondo de Velora para PC, teñido con el tono ---------- */
+const hoyo=(()=>{const c=document.createElement('canvas');let g;try{g=c.getContext('webgl',{antialias:false,alpha:false,depth:false,powerPreference:'low-power'})}catch(e){}if(!g)return null;
+ const sh=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);return o},p=g.createProgram();
+ g.attachShader(p,sh(g.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));g.attachShader(p,sh(g.FRAGMENT_SHADER,$('#fs').textContent.trim()));g.bindAttribLocation(p,0,'p');g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))return null;g.useProgram(p);
+ g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);
+ let perdido=false;c.addEventListener('webglcontextlost',()=>perdido=true);
+ const at={},u=n=>at[n]??=g.getUniformLocation(p,n),N=[5,5,6],mx=(a,b,k)=>a.map((v,i)=>(v+(b[i]-v)*k)/255),B=[255,255,255];
+ return(t,w,h,ox,oy,zoom,golpe)=>{if(perdido)return null;w=Math.max(2,Math.round(w));h=Math.max(2,Math.round(h));if(c.width!==w||c.height!==h){c.width=w;c.height=h}g.viewport(0,0,w,h);
+  const a=(t/9)%1;g.uniform2f(u('uRes'),w,h);g.uniform3f(u('uOff'),ox,oy,zoom);g.uniform1f(u('uPhaseA'),a);g.uniform1f(u('uPhaseB'),(a+.5)%1);g.uniform1f(u('uBlend'),Math.abs(2*a-1));g.uniform1f(u('uCam'),.6+Math.sin(t*.02)*.5);g.uniform1f(u('uTilt'),(9+Math.sin(t*.05)*1.5)*Math.PI/180);g.uniform1f(u('uTwinkle'),t%6283);g.uniform1f(u('uGlow'),1);g.uniform1f(u('uBeat'),golpe);
+  g.uniform3fv(u('uFire'),[mx(N,rgb,0),mx(N,rgb,.13),mx(N,rgb,.28),mx(N,rgb,.5),mx(N,rgb,.8),mx(rgb,B,.22),mx(rgb,B,.62),mx(rgb,B,.95)].flat());g.uniform3fv(u('uSky'),[mx(N,rgb,0),mx(N,rgb,.07),mx(N,rgb,.3),mx(rgb,B,.75)].flat());
+  g.drawArrays(g.TRIANGLES,0,3);return c}})();
+/* pinta el agujero en un lienzo 2D; si el equipo va lento, baja la resolución sola */
+let grano=3,lento=0;function pintaHoyo(cv,t,dt,W,H,ox,oy,zoom,golpe){if(!pausado){lento+=(dt-lento)*.06;if(lento>.03&&grano<9){grano+=1;lento=.016}}
+ const w=Math.round(W/grano),h=Math.round(H/grano),src=hoyo&&hoyo(t,w,h,ox,oy,zoom,golpe),x=cv.getContext('2d');if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+ if(src)return x.drawImage(src,0,0);x.fillStyle='#050506';x.fillRect(0,0,w,h);const cx=w/2+ox*h,cy=h/2-oy*h,r=.21*h/zoom;x.strokeStyle=tono;x.lineWidth=r*.12;x.beginPath();x.ellipse(cx,cy,r*2.4,r*.5,.3,0,7);x.stroke();x.fillStyle='#050506';x.beginPath();x.arc(cx,cy,r,0,7);x.fill();x.stroke()}
+
+/* ---------- teléfono -> PC. Cada pieza: [x,y,tamaño] o [x,y,ancho,alto] en fracciones del marco ---------- */
+const marco=$('#marco'),sala=$('#sala'),base=$('#base'),caps=$$('.cap p');
+const FAV=['Mensajes','Cámara','Música','Mapas','Correo','Notas'],LET=[...'ABCDEFGLMNÑPRST'];
+const pz=[];const pon=(html,cls,a,b)=>{const e=document.createElement('div');e.className=cls;e.innerHTML=html;marco.append(e);pz.push({e,a,b,cls});return e};
+marco.innerHTML='<div class="luz"></div><canvas class="hz"></canvas>';const hz=marco.lastChild;
+pon('','vent nace',[.05,.07,.62,.19],[.035,.07,.24,.25]);pon('','vent nace',[.7,.32,.26,.62],[.035,.36,.24,.33]);
+[0,1].forEach(i=>pon('<u></u><u></u><u></u><u></u>','vent nace carp',[1.1,.1+i*.3,.3,.2],[.835,.07+i*.29,.13,.25]));
+pon('','vent nace',[.05,.46,.6,.46],[.27,.86,.46,.11]);
+pon('','sel',[.05,.612,.66,.066],[.4,.035,.2,.085]);
+pon('7:42','',[.08,.09,.23],[.055,.1,.082]);pon('Tu día, en calma','',[.085,.215,.05],[.058,.255,.0175]);
+pon(new Date().toLocaleDateString('es-CO',{month:'long'}),'nace',[.7,.3,.05],[.058,.39,.02]);
+FAV.forEach((n,i)=>{if(i!=2)pon('','dk nace',[.085,.485+i*.07,.2,.04],[.295+i*.072,.88,.042,.072])});pon('','dk nace',[.085,.62,.2,.04],[.295+2*.072,.88,.042,.072]);
+FAV.forEach((n,i)=>pon(n,i==2?'fav':'se-va',[.085+(i==2?.02:0),.485+i*.07,.076],i==2?[.43,.0625,.0235]:[.295+i*.072,.9,.012]));
+[0,1,2,3].forEach(i=>pon('','eq nace',[.5+i*.03,.63,.012,.03],[.535+i*.011,.055,.005,.045]));
+LET.forEach((l,i)=>pon(l,'let',[.9,.33+i*.041,.038],[.06+(i%5)*.043,.46+Math.floor(i/5)*.075,.0165]));
+let P=0,antHz=0;function morf(t,dt,ms){const r=$('#pantallas').getBoundingClientRect(),q=cl(-r.top/(r.height-innerHeight));P+=(q-P)*(pausado?1:1-Math.exp(-dt*9));const p=ent(tramo(P,.18,.72)),w=sala.clientWidth,H=sala.clientHeight,ph=Math.min(620,H-16),pw=ph*.485,cw=Math.min(w-20,1040,(H-50)/.58),ch=cw*.58,W=lerp(pw,cw,p),K=lerp(ph,ch,p);
+ marco.style.cssText=`width:${W}px;height:${K}px;border-radius:${lerp(pw*.13,Math.max(8,cw*.016),p)}px;transform:translate(-50%,-50%) translateY(${-10*p*p}px) rotate(${Math.sin(p*Math.PI)*-5}deg)`;
+ base.style.cssText=`width:${cw*1.1}px;opacity:${tramo(p,.8,1)};transform:translate(-50%,${ch/2-10}px) scaleX(${lerp(.3,1,sal(tramo(p,.8,1)))})`;caps[0].style.opacity=1-tramo(p,.2,.5);caps[1].style.opacity=tramo(p,.5,.8);
+ const v=tramo(p,.25,.8);hz.style.opacity=v;if(v&&ms-antHz>40){pintaHoyo(hz,T,dt,cw,ch,.08,-.02,1,0);antHz=ms}
+ const f=(t*3)%(LET.length+8)-4,hoy=new Date().getDate();let li=0,ei=0;
+ for(const o of pz){const x=lerp(o.a[0],o.b[0],p)*W;let y=lerp(o.a[1],o.b[1],p)*K,ex=0,sc=1;if(o.cls==='let'){const g=gau(li-f,1.7);ex=-g*W*.12*(1-p);sc=1+g*.9*(1-p);const n=p>.5?String(cl(hoy-7,1,14)+li):LET[li];if(o.n!==n){o.n=n;o.e.textContent=n}li++}
+  if(o.a.length===4){let h=lerp(o.a[3],o.b[3],p)*K;if(o.cls.startsWith('eq')){const k=.35+.65*Math.abs(Math.sin(t*(3.1+ei*.7)+ei));y+=h*(1-k)/2;h*=k;ei++}o.e.style.width=lerp(o.a[2],o.b[2],p)*W+'px';o.e.style.height=h+'px'}
+  else o.e.style.fontSize=lerp(o.a[2],o.b[2],p)*W+'px';if(o.cls==='fav')o.e.style.color='var(--sobre)';if(o.cls.includes('nace'))o.e.style.opacity=tramo(p,.4,.85);if(o.cls==='se-va')o.e.style.opacity=1-tramo(p,.1,.5);o.e.style.transform=`translate(${x+ex}px,${y}px) scale(${sc})`}}
+cada($('#pantallas'),morf);
+
+/* ---------- alfabeto gigante ---------- */
+const ABC=[...'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'],APP={A:'Agenda,Archivos,Ajustes',B:'Banco,Bicicleta,Brújula',C:'Cámara,Calendario,Correo',D:'Dibujo,Diario,Dados',E:'Escáner,Estudio,Eventos',F:'Fotos,Finanzas,Fútbol',G:'Galería,Grabadora,Gimnasio',H:'Hábitos,Historia,Horarios',I:'Idiomas,Ideas,Instrumentos',J:'Juegos,Jardín,Jazz',K:'Karaoke,Kilómetros',L:'Linterna,Libros,Lista',M:'Música,Mapas,Mensajes',N:'Notas,Noticias,Nube',Ñ:'Ñame y recetas,Ñapa',O:'Oficina,Ópera',P:'Podcasts,Piano,Pagos',Q:'Química,Quiz',R:'Reloj,Radio,Recetas',S:'Series,Salud,Subte',T:'Teléfono,Tareas,Traductor',U:'Universidad,Ubicación',V:'Videos,Viajes,Voz',W:'Web,Wifi',X:'Xilófono',Y:'Yoga',Z:'Zoológico,Zapatos'};
+const letras=$('#letras');letras.innerHTML=ABC.map(l=>`<span>${l}</span>`).join('');const ls=[...letras.children];let lx=12,lm=12,lman=-9,lact='';
+const lmueve=e=>{const r=letras.getBoundingClientRect(),w=r.width;lm=cl((e.clientX-r.left)/w*ABC.length-.5,0,ABC.length-1);lman=T+3};letras.addEventListener('pointermove',lmueve);letras.addEventListener('pointerdown',lmueve);
+cada($('#alfabeto'),(t,dt)=>{if(t>lman&&!pausado)lm=13+12*Math.sin(t*.42);lx+=(lm-lx)*(1-Math.exp(-dt*13));const amp=Math.min(96,letras.clientWidth*.16);ls.forEach((e,i)=>{const g=gau(i-lx,2.1);e.style.transform=`translateY(${-amp*g}px) scale(${1+1.3*g})`});const a=ABC[Math.round(lx)];if(a!==lact){lact=a;$('#nombres').innerHTML=APP[a].split(',').map((n,i)=>`<p style="--n:${i}">${n}</p>`).join('')}});
+
+/* ---------- búsqueda real sobre una lista de ejemplo ---------- */
+const TODAS=[...new Set(Object.values(APP).join(',').split(',').concat('Calculadora','Clima','Contactos','Mercado','Reuniones','Tarjetas','Relajación'))].sort((a,b)=>a.localeCompare(b,'es'));
+const nor=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),q=$('#q'),res=$('#res'),OFF=[[0,72],[9,74],[4,64],[1,58],[0,50]];let hall=[];
+const CTA=/^\s*(\d+(?:[.,]\d+)?)\s*([*x×+\-\/÷])\s*(\d+(?:[.,]\d+)?)\s*$/i;function busca(){const m=q.value.match(CTA);if(m||/^[\d\s.,*×+\-\/÷]+$/.test(q.value)){hall=[];res.innerHTML='';$('#estado').textContent='';if(m){const a=+m[1].replace(',','.'),b=+m[3].replace(',','.'),v=m[2]==='+'?a+b:m[2]==='-'?a-b:'/÷'.includes(m[2])?a/b:a*b,d=document.createElement('div');d.className='si';d.style.cssText='--x:22%;--w:76%;--n:0';d.innerHTML=`<b>${Number.isFinite(v)?v.toLocaleString('es-CO',{maximumFractionDigits:6}):'No se puede'}</b>`;res.append(d)}return}const n=nor(q.value.trim());hall=n?TODAS.map(a=>[a,nor(a).indexOf(n)]).filter(a=>a[1]>=0).sort((a,b)=>a[1]-b[1]).slice(0,5):[];res.innerHTML='';hall.forEach(([a,i],k)=>{const d=document.createElement('div');if(!k)d.className='si';d.style.cssText=`--x:${k?OFF[k][0]:22}%;--w:${k?OFF[k][1]:76}%;--n:${k}`;const b=document.createElement('b');b.textContent=a.slice(i,i+n.length);const s=document.createElement('span');s.append(a.slice(0,i),b,a.slice(i+n.length));d.append(s);res.append(d)});$('#estado').textContent=n&&!hall.length?'En esta muestra no hay una app con ese nombre.':''}
+let auto=true;q.addEventListener('focus',()=>{if(auto){auto=false;q.value='';busca()}});q.addEventListener('input',busca);q.addEventListener('keydown',e=>{if(e.key==='Enter'&&hall[0]){e.preventDefault();$('#estado').textContent=`Listo: se abriría ${hall[0][0]}.`;res.firstChild.animate({transform:['none','translateX(8%) scale(1.06)','none']},{duration:420,easing:'cubic-bezier(.2,1.5,.4,1)'})}});
+const DEMO=['cá','re','15*3','no'];let dv='';cada($('#buscar'),t=>{if(!auto||pausado)return;const k=t/2.8,w=DEMO[Math.floor(k)%4],f=k%1,v=w.slice(0,Math.max(0,Math.floor((f-.02)/.08)));if(v!==dv){dv=v;q.value=v;if(v)busca()}});
+
+const hx=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),mez=(a,b,t)=>`rgb(${a.map((v,i)=>Math.round(lerp(v,b[i],t)))})`,PLA=[166,172,180];
+/* ---------- temas reales: la cinta pasa por debajo de una misma pantalla ---------- */
+const TEM=[['pueblo-otono','Pueblo en otoño','#F2A96D','Pixelify Sans'],['ciudad-neon','Ciudad neón','#9A6DF2','Pixelify Sans'],['loto','Flor de loto','#E79AC6','Playfair Display'],['candelaria','La Candelaria','#F2A86D','Pixelify Sans'],['estacion-espacial','Estación espacial','#6DF2DC','Space Grotesk'],['bambu-tinta','Bambú en tinta','#B4B9C1','Cormorant Garamond',1],['playa-caribe','Playa caribe','#F2A16D','Pixelify Sans'],['habitacion-noche','Habitación de noche','#6D80F2','Pixelify Sans'],['finca-cafetera','Finca cafetera','#F2A46D','Pixelify Sans'],['synthwave','Synthwave','#F26DE4','Syne'],['cafe-lluvia','Café con lluvia','#F2A76D','M PLUS Rounded 1c'],['estacion-nieve','Estación con nieve','#6DA6F2','Pixelify Sans']];
+const cinta=$('#cinta'),ui=$('#ui');cinta.innerHTML=TEM.map((t,i)=>`<button aria-label="Tema ${t[1]}" data-i="${i}"><img src="/velora/temas/${t[0]}.webp" alt="" loading="lazy" draggable="false"></button>`).join('');
+const AP=['Mensajes','Cámara','Música','Mapas','Notas'];ui.innerHTML=`<div class="inf"></div><div class="burb"></div><div class="hr"></div><div class="fch"></div>${AP.map(a=>`<div class="app"><span>${a}</span></div>`).join('')}<div class="abc">${[...'ACDFGLMNPRSTV'].join('\n')}</div>`;
+const [uInf,uBur,uHr,uFch]=ui.children,uAp=[...ui.querySelectorAll('.app')],uAbc=ui.lastChild,tcs=[...cinta.children],vid=document.createElement('video');Object.assign(vid,{muted:true,loop:true,playsInline:true,preload:'none'});vid.setAttribute('muted','');
+/* medidas en centésimas del ancho del teléfono: [x,y,ancho,alto] */
+const DIS={Lista:{hr:[9,22,19,0],f:[9.5,46],ap:i=>[i==2?12:5,118+i*15.5,i==2?54:50,13.5,i==2?2:0]},Centrado:{hr:[50,44,31,-50],f:[50,80,-50],ap:i=>[22,106+i*15.5,56,13.5,i==2?2:0,1]},Panel:{hr:[11,24,15,0],f:[11,44],inf:[6,18,88,56],ap:i=>i<4?[6+(i%2)*45,80+Math.floor(i/2)*40,43,37,i==2?2:1]:[6,160,88,24,1]},Escritorio:{hr:[12,26,17,0],f:[12.5,48],inf:[7,18,60,52],bur:[37,118,26],ap:i=>{const a=-Math.PI/2+i*Math.PI*2/5;return[40+Math.cos(a)*32,121+Math.sin(a)*32,20,20,i==2?2:1,1,1]}},'Modo reloj':{hr:[50,82,39,-50],f:[50,130,-50],ap:i=>[22,150+i*8,56,13.5,0,1,1,1]}};
+let dis='Lista';const caja=(e,b)=>{e.style.transform=`translate(calc(var(--k)*${b[0]}),calc(var(--k)*${b[1]}))`;e.style.width=`calc(var(--k)*${b[2]})`;e.style.height=`calc(var(--k)*${b[3]??b[2]})`};
+function ponDis(n){dis=n;const d=DIS[n];$$('#disenos button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===n));uHr.style.transform=`translate(calc(var(--k)*${d.hr[0]}),calc(var(--k)*${d.hr[1]})) scale(${d.hr[2]/20}) translateX(${d.hr[3]}%)`;uFch.style.transform=`translate(calc(var(--k)*${d.f[0]}),calc(var(--k)*${d.f[1]})) translateX(${d.f[2]||0}%)`;
+ uInf.style.opacity=d.inf?1:0;if(d.inf)caja(uInf,d.inf);uBur.style.opacity=d.bur?1:0;caja(uBur,d.bur||[46,128,8]);uAbc.style.opacity=n==='Lista'?.8:0;uAbc.style.transform=`translate(calc(var(--k)*90),calc(var(--k)*112))`;
+ uAp.forEach((e,i)=>{const b=d.ap(i);caja(e,b);e.style.background=['transparent','var(--caja)','var(--ac)'][b[4]];e.style.color=b[4]==2?'#0E0F12':'';e.style.textShadow=b[4]==2?'none':'';e.style.justifyContent=b[5]?'center':'';e.style.paddingLeft=b[5]?0:'';e.style.opacity=b[7]?0:1;e.firstChild.textContent=b[6]?AP[i].slice(0,2):AP[i]})}
+uHr.style.fontSize='calc(var(--k)*20)';$('#disenos').innerHTML=Object.keys(DIS).map(n=>`<button>${n}</button>`).join('');
+let tManda=0,tAct=-1,tQuieto=0,tPaso=1,arr=null;$('#disenos').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ponDis(b.textContent);tManda=T+9}});
+const centra=(i,suave=true)=>cinta.scrollTo({left:i*tPaso,behavior:suave&&!pausado?'smooth':'instant'});
+function eligeTema(i){tManda=T+14;centra(i);ponTono(TEM[i][2])}
+cinta.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!(arr&&arr.movio))eligeTema(+b.dataset.i);arr=null});
+cinta.addEventListener('pointerdown',e=>{tManda=T+12;arr=null;if(e.pointerType==='mouse')arr={x:e.clientX,s:cinta.scrollLeft,on:true,movio:false}});
+addEventListener('pointermove',e=>{if(!arr||!arr.on)return;const d=e.clientX-arr.x;if(Math.abs(d)>6&&!arr.movio){arr.movio=true;cinta.classList.add('tira-ya')}if(arr.movio)cinta.scrollLeft=arr.s-d});
+addEventListener('pointerup',()=>{if(!arr||!arr.on)return;arr.on=false;if(arr.movio){const i=Math.round(cinta.scrollLeft/tPaso);centra(i);setTimeout(()=>cinta.classList.remove('tira-ya'),500)}});
+cinta.addEventListener('wheel',()=>tManda=T+12,{passive:true});cinta.addEventListener('touchmove',()=>tManda=T+12,{passive:true});
+let horaUi='',tIni=false;cada($('.tira'),(t,dt)=>{tPaso=tcs[1].offsetLeft-tcs[0].offsetLeft||1;if(!tIni){tIni=true;centra(3,false)}const s=cinta.scrollLeft/tPaso,i=cl(Math.round(s),0,TEM.length-1),des=Math.abs(s-i);
+ tcs.forEach((b,k)=>{const d=k-s,g=gau(d,.75);b.style.transform=`translateX(${-Math.sign(d)*(1-g)*13}%) translateY(${(1-g)*4}%) scale(${.72+.28*g})`});ui.style.opacity=cl(1.05-des*3.4);
+ if(i!==tAct){tAct=i;tQuieto=0;vid.pause();vid.remove();const x=TEM[i];ui.style.setProperty('--ff',`"${x[3]}"`);ui.style.setProperty('--ac',x[2]);ui.style.setProperty('--txt',x[4]?'#14161A':'#F3F4F6');ui.style.setProperty('--velo',x[4]?'#F6F1E6aa':'#0b0c10a6');ui.style.setProperty('--caja',x[4]?'#ffffffd0':'#0E0F12b8');$('#temanom').innerHTML=`<b>${x[1]}</b>`}
+ tQuieto=des<.02?tQuieto+dt:0;if(tQuieto>.35&&!vid.isConnected&&!pausado){vid.src=`/velora/temas/${TEM[i][0]}.mp4`;tcs[i].append(vid)}if(vid.isConnected&&vid.paused!==pausado)pausado?vid.pause():vid.play().catch(()=>{});
+ const d=new Date(),h=`${d.getHours()%12||12}:${String(d.getMinutes()).padStart(2,'0')}`;if(h!==horaUi){horaUi=h;uHr.textContent=h;uFch.textContent=d.toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long'})}
+ if(!pausado&&t>tManda&&tQuieto>3.6){centra((i+1)%TEM.length);tQuieto=0;const D=Object.keys(DIS);if(i%2)ponDis(D[(D.indexOf(dis)+1)%D.length])}});ponDis('Lista');
+new IntersectionObserver(e=>{if(!e[0].isIntersecting)vid.pause()}).observe(cinta);
+const cerca=new IntersectionObserver(e=>{if(e[0].isIntersecting){cerca.disconnect();cinta.querySelectorAll('img').forEach(i=>i.loading='eager')}},{rootMargin:'250% 0px'});cerca.observe($('#temas'));
+
+/* ---------- Horizonte: el agujero se traga los archivos ---------- */
+const cielo=$('#cielo'),zh=$('#horizonte'),av=$('#aviso2'),avT=av.firstElementChild,avB=av.lastElementChild,ARC=['captura.png','FINAL 2.docx','factura.pdf','video.mp4'];
+$('#archivos').innerHTML=ARC.map(a=>`<button aria-label="Tirar ${a} al agujero negro">${a}</button>`).join('');
+const arch=$$('#archivos button').map((e,i)=>({e,n:ARC[i],x:0,y:0,m:'quieto',i}));let golpe=0,antC=0,hc={x:0,y:0,r:1},caidos=[];
+const geoHoyo=()=>{const w=zh.clientWidth,h=zh.clientHeight,m=w<=820,a=m&&zh.querySelector('.txt').offsetHeight+104,z=m?.2*h/96:1,ox=m?-.02:Math.min(.32,(w/h)*.2),oy=m?.5-(a+174)/h:-.03;hc={x:w/2+ox*h,y:h/2-oy*h,r:.2*h/z,ox,oy,z,w,h,m};if(!m){const a=av.offsetParent;av.style.left=cl(hc.x-(a.getBoundingClientRect().left-zh.getBoundingClientRect().left)-av.offsetWidth/2,0,Math.max(0,a.clientWidth-av.offsetWidth))+'px'}else av.style.left=''};
+const casa=o=>{const r=o.e.getBoundingClientRect(),z=zh.getBoundingClientRect();return[r.left+r.width/2-z.left-(o.px||0),r.top+r.height/2-z.top-(o.py||0)]};
+const mueveA=(o,x,y,extra='')=>{o.px=x;o.py=y;o.x=x;o.y=y;o.e.style.transform=`translate(${x}px,${y}px) ${extra}`};
+function traga(o){if(o.m==='cae'||o.m==='adentro')return;const c=casa(o);o.c=c;const dx=c[0]+o.x-hc.x,dy=c[1]+o.y-hc.y;o.r0=Math.hypot(dx,dy);o.a0=Math.atan2(dy,dx);o.k=0;o.m='cae';o.e.classList.remove('lleva')}
+function avisa(){const n=caidos.length;avT.textContent=!n?'Arrastra un archivo o tócalo':n===ARC.length?'Escritorio limpio':`${caidos[n-1].n}, a la Papelera`;avB.hidden=!n;av.classList.toggle('gana',!!n)}
+avB.onclick=()=>{const o=caidos.pop();if(!o)return;o.m='vuelve';o.k=0;o.e.style.visibility='';golpe=.6;avisa()};
+arch.forEach(o=>{const e=o.e;e.addEventListener('pointerdown',v=>{if(o.m!=='quieto'&&o.m!=='regresa')return;e.setPointerCapture(v.pointerId);o.m='mano';o.gx=v.clientX-o.x;o.gy=v.clientY-o.y;o.sx=v.clientX;o.sy=v.clientY;o.mov=false;e.classList.add('lleva');o.c=casa(o)});
+ e.addEventListener('pointermove',v=>{if(o.m!=='mano')return;if(Math.hypot(v.clientX-o.sx,v.clientY-o.sy)>7)o.mov=true;const x=v.clientX-o.gx,y=v.clientY-o.gy,d=Math.hypot(o.c[0]+x-hc.x,o.c[1]+y-hc.y),k=gau(d,hc.r*1.3);mueveA(o,x,y,`rotate(${k*14}deg) scale(${1+k*.16},${1-k*.3})`);if(d<hc.r*.55)traga(o)});
+ const suelta=()=>{if(o.m!=='mano')return;const d=Math.hypot(o.c[0]+o.x-hc.x,o.c[1]+o.y-hc.y);e.classList.remove('lleva');if(!o.mov||d<hc.r*1.5)traga(o);else o.m='regresa'};e.addEventListener('pointerup',suelta);e.addEventListener('pointercancel',()=>{if(o.m==='mano'){e.classList.remove('lleva');o.m='regresa'}});
+ e.addEventListener('click',v=>{if(v.detail===0&&o.m==='quieto')traga(o)})});
+cada(zh,(t,dt,ms)=>{geoHoyo();golpe*=Math.exp(-dt*2.6);if(ms-antC>38){pintaHoyo(cielo,T,dt,hc.w,hc.h,hc.ox,hc.oy,hc.z,golpe*1.6);antC=ms}
+ for(const o of arch){if(o.m==='quieto')mueveA(o,0,pausado?0:Math.sin(t*1.1+o.i*1.7)*3);else if(o.m==='regresa'){const f=Math.exp(-dt*9);mueveA(o,o.x*f,o.y*f);if(Math.hypot(o.x,o.y)<1)o.m='quieto'}
+  else if(o.m==='cae'){o.k+=dt/1.15;const k=cl(o.k),r=o.r0*(1-k)**1.25*(1-.15*Math.sin(k*3.14)),a=o.a0+k*k*4.4;mueveA(o,hc.x+Math.cos(a)*r-o.c[0],hc.y+Math.sin(a)*r-o.c[1],`rotate(${(a+1.57)*k}rad) scale(${lerp(1,.04,k**1.7)},${lerp(1,.02,k**1.2)})`);if(k>=1){o.m='adentro';o.e.style.visibility='hidden';golpe=1;caidos.push(o);avisa()}}
+  else if(o.m==='vuelve'){o.k+=dt/.8;const k=sal(cl(o.k));mueveA(o,(hc.x-o.c[0])*(1-k),(hc.y-o.c[1])*(1-k),`rotate(${(1-k)*5}rad) scale(${lerp(.04,1,k)})`);if(o.k>=1)o.m='quieto'}}});
+
+/* ---------- la isla, la barra y la ciudad ---------- */
+const isla=$('.isla'),eqs='<i>'+[0,1,2,3,4].map(n=>`<u style="--n:${n}"></u>`).join('')+'</i>',HOJAS=[[200,46,()=>`<b>${horaUi||'7:42'}</b><em>22° nublado</em>`],[340,84,()=>`<div class="pt"></div><em class="co">Tu canción<small>Lo que esté sonando</small></em>${eqs}`],[310,64,()=>`<b>12:08</b><div class="tp"></div>`],[360,84,()=>`<div class="pt"></div><em class="co">Dentista<small>Mañana, 3:00 p. m.</small></em><b>Cita</b>`],[330,64,()=>`<em>informe.pdf</em><b>Descargado</b>`],[300,64,()=>`<em>Volumen</em><div class="tp"></div><b>62</b>`]];
+let hoja=-1,hojaT=0;const pasaHoja=()=>{hoja=(hoja+1)%HOJAS.length;const[w,h,f]=HOJAS[hoja];isla.style.width=w+'px';isla.style.height=h+'px';isla.innerHTML=`<span>${f()}</span>`;hojaT=T+3};pasaHoja();isla.onclick=()=>{pasaHoja();hojaT=T+6};isla.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&hoja===0)pasaHoja()});
+const l4=lienzo($('#c4')),l5=lienzo($('#c5')),l6=lienzo($('#c6'));
+cada($('#e4'),t=>{if(!pausado&&t>hojaT)pasaHoja();const[x,w,H]=l4();for(let i=0;i<9;i++){const y=22+i*(H-44)/8.6,k=1-gau(y-H/2,H*.2),l=60+azar(i+3)*150;x.fillStyle=`rgba(255,255,255,${.07*k})`;let a=-80+azar(i)*60+((t*(8+azar(i)*10))%200);for(let j=0;a<w;j++){pil(x,a,y,l,10);a+=l+24}}});
+const c5=$('#c5');let bx=.5,bm=.5,bman=-9;c5.addEventListener('pointermove',e=>{const r=c5.getBoundingClientRect();bm=(e.clientX-r.left)/r.width;bman=T+2.5});
+cada(c5,(t,dt)=>{const[x,w,H]=l5(),n=9,s=Math.min(46,(w-60)/15.4),pa=s*1.34,W=n*pa;if(t>bman&&!pausado)bm=.5+.36*Math.sin(t*.7);bx+=(bm-bx)*(1-Math.exp(-dt*10));const cx=w/2,ba=H-34,m=bx*w,crece=i=>1+.75*gau((cx-W/2+(i+.5)*pa)-m,pa*1.25);let tot=0;for(let i=0;i<n;i++)tot+=pa*crece(i);
+ x.fillStyle='#0E0F12';pil(x,cx-tot/2-14,ba-s-14,tot+28,s+28,22);let a=cx-tot/2,mejor=0,mx=cx;for(let i=0;i<n;i++){const k=crece(i),z=s*k,c=a+pa*k/2;x.fillStyle=k>1.62?tono:mez(PLA,[42,45,52],.25+.5*azar(i+5));pil(x,c-z/2,ba-z,z,z,z*.3);x.fillStyle='rgba(255,255,255,.55)';if(i%3!==1)pil(x,c-(k>1.4?8:3),ba+5,k>1.4?16:6,4);if(k>mejor){mejor=k;mx=c}a+=pa*k}
+ const vw=Math.min(210,w*.46),vh=vw*.6,vx=cl(mx-vw/2,16,w-vw-16),vy=ba-s*1.75-vh-22;if(mejor>1.3){x.globalAlpha=tramo(mejor,1.3,1.6);x.fillStyle='#0E0F12';pil(x,vx,vy,vw,vh,18);x.fillStyle=tono;pil(x,vx+16,vy+16,vw*.34,9);x.fillStyle='rgba(255,255,255,.2)';const q=Math.floor(bx*n);for(let j=0;j<4;j++)pil(x,vx+16,vy+40+j*(vh-56)/4,(vw-32)*(.4+.6*azar(q*7+j)),9);x.globalAlpha=1}});
+/* ciudad: rejilla en vista isométrica; la fila y la columna del medio son calles */
+const NC=7,CA=3,ciu=[],c6=$('#c6');for(let i=0;i<NC;i++)for(let j=0;j<NC;j++)if(i!==CA&&j!==CA){const z=azar(i*9+j*3+2),h=z<.34?0:1+Math.floor(z*z*3.6);ciu.push({i,j,h,v:0,s:0})}ciu.sort((a,b)=>a.i+a.j-b.i-b.j);
+let cg={};const iso=(i,j,z=0)=>[cg.x+(i-j)*cg.a,cg.y+(i+j)*cg.a*.5-z];const cara=(x,p,c)=>{x.fillStyle=c;x.beginPath();p.forEach((q,k)=>k?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));x.closePath();x.fill()};
+c6.addEventListener('click',e=>{const r=c6.getBoundingClientRect(),X=e.clientX-r.left,Y=e.clientY-r.top;for(const o of [...ciu].reverse()){const[a,b]=iso(o.i+.5,o.j+.5),z=o.v*cg.a*.62,d=Math.abs(X-a)/cg.a;if(d<.92&&Y>b-z-(1-d)*cg.a*.5&&Y<b+(1-d)*cg.a*.5){o.h=(o.h+1)%6;o.s=6;return}}});
+cada(c6,(t,dt)=>{const[x,w,H]=l6(),d=new Date(),hh=d.getHours()+d.getMinutes()/60,no=hh<6||hh>=18;cg.a=Math.min(w/(NC*2+.6),H/(NC+3.4));cg.x=w/2;cg.y=H-NC*cg.a-14;
+ const T0=[14,15,18],luz=no?.62:1,co=(b,k)=>mez(T0,b,k*luz),D=[[0,0],[1,0],[1,1],[0,1]];x.fillStyle=no?'#F4F5F7':tono;x.beginPath();x.arc(w*.86,H*.17,Math.min(24,H*.07),0,7);x.fill();
+ cara(x,[[0,0],[NC,0],[NC,NC],[0,NC]].map(p=>iso(...p)),co([120,126,136],.55));
+ cara(x,[[CA,0],[CA+1,0],[CA+1,NC],[CA,NC]].map(p=>iso(...p)),'#0E0F12');cara(x,[[0,CA],[NC,CA],[NC,CA+1],[0,CA+1]].map(p=>iso(...p)),'#0E0F12');
+ const autos=[];for(let k=0;k<6;k++){const s=(t*(.55+azar(k)*.35)+k*1.7)%(NC+.6)-.3,l=k%2?.3:.68,u=k%3===0;autos.push(k<3?{i:CA+l,j:l<.5?s:NC-s,e:1,u}:{i:l<.5?s:NC-s,j:CA+l,e:0,u})}
+ const auto=o=>{const L=.17,G=.07,p=o.e?[[-G,-L],[G,-L],[G,L],[-G,L]]:[[-L,-G],[L,-G],[L,G],[-L,G]];cara(x,p.map(q=>iso(cl(o.i+q[0],0,NC),cl(o.j+q[1],0,NC),cg.a*.09)),o.u?tono:'#E3E6EA')};
+ autos.sort((a,b)=>a.i+a.j-b.i-b.j);let n=0;for(const o of ciu){while(n<autos.length&&autos[n].i+autos[n].j<o.i+o.j+.6)auto(autos[n++]);if(!pausado){const f=(o.h-o.v)*120-o.s*13;o.s+=f*dt;o.v+=o.s*dt}const z=Math.max(0,o.v)*cg.a*.62,m=.12,q=D.map(p=>[o.i+(p[0]?1-m:m),o.j+(p[1]?1-m:m)]),az=azar(o.i*5+o.j),b=az>.55?rgb:az>.25?[190,195,203]:[128,134,144];
+  if(z<3){cara(x,q.map(p=>iso(...p)),co(rgb,.34));x.fillStyle=co(rgb,.75);for(let k=0;k<3;k++){const[a,c]=iso(o.i+.3+k*.2,o.j+.68-k*.2);x.beginPath();x.arc(a,c-cg.a*.14,cg.a*.13,0,7);x.fill()}continue}
+  const s=q.map(p=>iso(...p)),u=q.map(p=>iso(p[0],p[1],z));cara(x,[s[3],s[2],u[2],u[3]],co(b,.62));cara(x,[s[2],s[1],u[1],u[2]],co(b,.4));cara(x,u,co(b,.98));
+  const pi=Math.round(Math.max(1,o.v));for(let f=0;f<pi;f++)for(let k=0;k<2;k++)for(let l=0;l<2;l++){const on=azar(o.i*31+o.j*17+f*7+k*3+l)>.42,A=l?s[2]:s[3],B=l?s[1]:s[2],g=.18+k*.38,y0=(f+.3)*z/pi,y1=(f+.68)*z/pi,P=(k0,y)=>[lerp(A[0],B[0],k0),lerp(A[1],B[1],k0)-y];cara(x,[P(g,y0),P(g+.24,y0),P(g+.24,y1),P(g,y1)],no?(on?'#FFE2A6':'rgba(8,9,11,.5)'):'rgba(14,15,18,.34)')}}
+ while(n<autos.length)auto(autos[n++]);const s=`Aquí también son las ${d.toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'})}`;if($('#ciuh').textContent!==s)$('#ciuh').textContent=s});
+
+/* ---------- optimización, seguridad, funciones ---------- */
+const l1=lienzo($('#c1')),l2=lienzo($('#c2')),l3=lienzo($('#c3'));let cu=0,desde=0;
+cada($('#c1'),(t,dt,ms)=>{const[x,w,H]=l1();for(let i=0;i<9;i++){const v=90+azar(i)*240,l=60+azar(i+9)*180,a=(t*v+azar(i+40)*w*2)%(w+l+80)-l;x.fillStyle=i==4?tono:'rgba(255,255,255,.13)';pil(x,a,26+i*(H*.52/9),l,10)}cu++;if(!desde||ms-desde>1500){desde=ms;cu=0}else if(ms-desde>=1000){$('#fps span').textContent=Math.round(cu*1000/(ms-desde));desde=ms;cu=0}});
+const bolas=Array.from({length:26},(_,i)=>({x:azar(i),y:azar(i+50),a:azar(i+90)*6.28,k:0,c:i%6==0}));
+cada($('#c2'),(t,dt)=>{const[x,w,H]=l2(),h2=H*.8,w2=h2*.5,X=(w-w2)/2,Y=(H-h2)/2;let gol=0;for(const b of bolas)gol=Math.max(gol,b.k);x.fillStyle='#0E0F12';pil(x,X,Y,w2,h2,26);x.lineWidth=3+gol*5;x.strokeStyle=tono;x.beginPath();x.roundRect(X,Y,w2,h2,26);x.stroke();
+ for(const b of bolas){if(!pausado){b.x+=Math.cos(b.a)*dt*.42;b.y+=Math.sin(b.a)*dt*.22;if(b.x<.06||b.x>.94){b.a=Math.PI-b.a;b.x=cl(b.x,.06,.94);b.k=1}if(b.y<.03||b.y>.97){b.a=-b.a;b.y=cl(b.y,.03,.97);b.k=1}b.k*=.92}const px=X+b.x*w2,py=Y+b.y*h2;x.fillStyle=b.c?tono:'#9AA0A9';pil(x,px-9,py-4,18,8);if(b.k>.05){x.strokeStyle=`rgba(${rgb},${b.k})`;x.lineWidth=2;x.beginPath();x.arc(px,py,10+(1-b.k)*24,0,7);x.stroke()}}});
+const FUN=['Modo zurdo','Modo reloj','Ciudad viva','Efectos de música','La isla','Apps ocultas','Widgets propios','Tu próxima idea'];
+cada($('#c3'),t=>{const[x,w,H]=l3(),al=H/5.2,s=t*.55,b=Math.floor(s),f=ent(tramo(s-b,.45,1));x.font=`650 ${Math.min(24,al*.34)}px "Schibsted Grotesk",sans-serif`;x.textBaseline='middle';for(let i=-1;i<6;i++){const n=((b+i)%8+8)%8,y=(i-f)*al+al*.6,g=gau((y+al*.3-H/2)/al,.8),wd=w*(.44+azar(n)*.12+.12*g),X=w*.07+w*.24*g;x.fillStyle=g>.6?tono:'#C2C7CE';pil(x,X,y,wd,al*.64);x.fillStyle=g>.6?getComputedStyle(R).getPropertyValue('--sobre'):'#0E0F12';x.fillText(FUN[n],X+al*.3,y+al*.33)}});
+
+/* ---------- estilos: el tono inunda la página desde donde tocas ---------- */
+const flood=$('#flood');$('#minis').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;if(pausado||!flood.animate)return ponTono(c,1);const r=b.getBoundingClientRect(),X=r.left+r.width/2,Y=r.top+r.height*.4;flood.style.display='block';flood.style.background=c;
+ flood.animate({clipPath:[`circle(0px at ${X}px ${Y}px)`,`circle(${Math.hypot(innerWidth,innerHeight)}px at ${X}px ${Y}px)`]},{duration:620,easing:'cubic-bezier(.5,0,.2,1)'}).onfinish=()=>{ponTono(c,1);flood.animate({opacity:[1,0]},{duration:420}).onfinish=()=>flood.style.display='none'}});
+
+/* ---------- buzón de ideas ---------- */
+const msj=()=>`Hola, tengo ${$('#tipo :checked').value} para Velora: ${$('#idea').value.trim()}`,env=$('#enviar'),avi=$('#aviso'),enl=()=>env.href='https://wa.me/573204871882?text='+encodeURIComponent(msj());
+$('#f').addEventListener('input',enl);$('#f').addEventListener('submit',e=>e.preventDefault());enl();
+env.addEventListener('click',e=>{enl();if(!$('#idea').value.trim()){e.preventDefault();avi.textContent='Escribe tu mensaje primero, aunque sea una línea.';$('#idea').focus()}});
+$('#copiar').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(msj());avi.textContent='Mensaje copiado.'}catch(e){$('#idea').select();avi.textContent='No se pudo copiar solo. El texto quedó seleccionado.'}});
+
+/* ---------- descargas: si GitHub todavía no tiene la versión publicada, el botón avisa en vez de fallar ---------- */
+(async()=>{const bs=$$('.op a[data-f]');try{const r=await fetch('https://api.github.com/repos/jjacobolalvarez34-rgb/velora/releases/latest');if(!r.ok&&r.status!==404)return;const as=r.ok?(await r.json()).assets||[]:[];
+ bs.forEach(b=>{const a=as.find(x=>x.name===b.dataset.f),q=b.querySelector('b').textContent;if(a)return void(b.querySelector('em').textContent=Math.round(a.size/1e6)+' MB');b.target='_blank';b.rel='noopener';b.href='https://wa.me/573204871882?text='+encodeURIComponent(`Hola, quiero que me avisen cuando pueda descargar Velora para ${q}.`);b.querySelector('span').innerHTML='Muy pronto<br><u>Avísame</u>'})}catch(e){}})();
+
+/* ---------- entrada cinemática ---------- */
+const intro=$('#intro'),li=lienzo(intro.firstChild);let ini=0,corre=false;const PAL=TONOS.map(t=>t[1]).concat('#5E646E','#9AA0A9','#3a3f48');
+const N=60,ico=Array.from({length:N},(_,i)=>({f:i%10,c:Math.floor(i/10),col:PAL[Math.floor(azar(i+3)*PAL.length)],a:azar(i)*6.28,r:.25+azar(i+7)*.9,z:azar(i+17),rot:(azar(i+27)-.5)*3,p:azar(i+37)>.6}));
+const DUR=5.1;function fin(){if(!corre)return;corre=false;intro.classList.remove('on');document.body.classList.remove('entra');intro.style.opacity='';document.body.style.overflow='';try{sessionStorage.setItem('velora-intro','1')}catch(e){}}
+function escena(ms){if(!corre)return;if(!ini)ini=ms;const t=(ms-ini)/1000,[x,w,H]=li();if(t>=DUR)return fin();const chico=w<720,cx=w/2,cy=H/2,
+ /* logo al centro */ u=Math.min(H*.3,w*.42,250)/74,fs=u*(chico?44:56);x.font=`700 ${fs}px "Schibsted Grotesk",sans-serif`;const tw=x.measureText('velora').width*.93,LX=chico?cx-32*u:cx-(64*u+26*u+tw)/2,LY=chico?cy-37*u-fs*.6:cy-37*u;
+ const fuga=ent(tramo(t,4.1,4.95));x.fillStyle=`rgba(8,9,11,${1-tramo(t,4.15,4.9)})`;x.fillRect(0,0,w,H);intro.style.background='none';
+ const nace=sal(tramo(t,0,1.05)),orden=ent(tramo(t,1.0,1.75)),fund=ent(tramo(t,2.0,2.75)),onda=tramo(t,2.85,3.6),el=onda<=0?0:1-Math.exp(-6*onda)*Math.cos(onda*9);
+ const cols=chico?5:10,fil=N/cols,paso=Math.min(w*.86/cols,H*.8/fil,92),lado=paso*.64,golpe=gau(t-1.78,.07)*7;
+ const mr=menu.getBoundingClientRect(),mu=menu.clientWidth/64,barra=i=>{const g=gau(i-2,.8),a=[LX+24*g*el*u,LY+16*i*u,(BX[i]+10*g*el)*u,10*u],m=geo(i,2,mu);return[lerp(a[0],mr.left+m[0],fuga),lerp(a[1],mr.top+m[1],fuga),lerp(a[2],m[2],fuga),lerp(a[3],m[3],fuga)]};
+ if(t<2.8)for(const o of ico){const i=ico.indexOf(o),d=(1-nace)*2.6+.35+o.z*.9,giro=t*.5*(1-orden),R0=Math.max(w,H)*.62*o.r/d,ax=cx+Math.cos(o.a+giro)*R0,ay=cy+Math.sin(o.a+giro)*R0*.8,gx=cx+(i%cols-(cols-1)/2)*paso,gy=cy+(Math.floor(i/cols)-(fil-1)/2)*paso+Math.sin(t*90)*golpe,b=barra(i%5);
+  const sz=lerp(lado*(1.5/d),lado,orden),bw=b[2],px=lerp(lerp(ax,gx,orden),b[0]+bw/2,fund),py=lerp(lerp(ay,gy,orden),b[1]+b[3]/2,fund),W=lerp(sz,bw,fund),K=lerp(sz,b[3],fund);x.save();x.translate(px,py);x.rotate(o.rot*(1-orden)*(1+(1-nace)));x.globalAlpha=nace;x.fillStyle=mez(hx(o.col),PLA,fund);pil(x,-W/2,-K/2,W,K,lerp(sz*.27,K/2,fund));
+  if(o.p&&fund<.3){const s=sz*.2*(1+.25*Math.sin(t*14+i))*(1-fund*3);x.fillStyle='#FF5A4E';x.beginPath();x.arc(sz*.44,-sz*.44,s,0,7);x.fill()}x.restore()}
+ if(t>=2.7){x.globalAlpha=tramo(t,2.7,2.8);for(let i=0;i<5;i++){const b=barra(i),on=i==2?cl(el):0;if(on&&t<4.1){x.shadowColor=tono;x.shadowBlur=60*gau(t-3.15,.22)}const gr=x.createLinearGradient(b[0],b[1],b[0]+b[2],b[1]+b[3]);gr.addColorStop(0,mez([227,230,234],rgb,on));gr.addColorStop(.58,mez([154,160,169],rgb,on));gr.addColorStop(1,mez([191,196,203],rgb,on));x.fillStyle=gr;pil(x,...b);x.shadowBlur=0}x.globalAlpha=1}
+ const pal=t-3.15;if(pal>0){const by=chico?LY+74*u+fs*1.05:cy+fs*.27,sx=chico?cx-tw/2:LX+90*u;x.font=`700 ${fs}px "Schibsted Grotesk",sans-serif`;x.textBaseline='alphabetic';x.fillStyle='#fff';x.save();x.beginPath();x.rect(0,by-fs*1.05,w,fs*1.32);x.clip();let a=sx;[...'velora'].forEach((l,i)=>{const e=sal(tramo(pal,i*.055,i*.055+.6)),s=ent(tramo(t,4.0+i*.02,4.45+i*.02));x.fillText(l,a,by+(1-e)*fs*1.2-s*fs*1.3);a+=x.measureText(l).width*.93});x.restore()}
+ requestAnimationFrame(escena)}
+function entrada(){if(corre)return;window.scrollTo({top:0,behavior:'instant'});pico=meta=2;manda=T+6.5;corre=true;ini=0;intro.style.background='';intro.classList.add('on');document.body.classList.add('entra');document.body.style.overflow='hidden';const v=()=>requestAnimationFrame(escena);Promise.race([document.fonts?document.fonts.load('700 80px "Schibsted Grotesk"'):0,new Promise(r=>setTimeout(r,900))]).then(v,v)}
+$('#saltar').onclick=e=>{e.stopPropagation();fin()};addEventListener('keydown',e=>{if(corre&&['Escape','Enter',' ','ArrowDown'].includes(e.key)){e.preventDefault();fin()}});intro.addEventListener('wheel',fin,{passive:true});
+$('#repetir').onclick=()=>{if(pausado)$('#pausa').click();entrada()};
+$('#pausa').onclick=e=>{pausado=!pausado;document.body.classList.toggle('pausa',pausado);e.target.textContent=pausado?'Animar':'Pausar';e.target.setAttribute('aria-pressed',pausado)};
+let vista=false;try{vista=sessionStorage.getItem('velora-intro')}catch(e){}
+requestAnimationFrame(vuelta);dibMenu(0,0);
+const destino=location.hash.slice(1);if(destino&&document.getElementById(destino)&&destino!=='inicio')document.getElementById(destino).scrollIntoView();else if(!vista)entrada();
+}
+</script>
+</body>
+</html>

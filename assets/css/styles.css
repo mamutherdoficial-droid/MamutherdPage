@@ -651,6 +651,7 @@ html.door-arrive body::after {
 .pcard--velora .pcard__line { color: #FFFFFF; }
 .pcard--velora .pcard__what { color: #9AA0A9; }
 .pcard--velora .pcard__state { background: #1A1C21; color: #BFC4CB; }
+.pcard--velora .pcard__go { background: #E3E6EA; color: #0E0F12; }
 
 /* Pincart: blanco, verde y el punto lima */
 .pcard--pincart { background: #FFFFFF; color: #17201B; font-family: "Instrument Sans", var(--text); box-shadow: inset 0 0 0 1px #E4E8E5; --stage-bg: #F5F7F6; }
